@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方舟 PharmFormula｜藥學系方劑學學習與國考複習系統（84首完整版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            paperDark: '#F2EDE4',
+            herb: '#2C4C3B',
+            herbLight: '#3D6B52',
+            cinnabar: '#C84B31',
+            amberHerb: '#D99B26',
+            indigoHerb: '#3A6B88',
+            ink: '#2B2A29',
+            inkMuted: '#6B6760'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2B2A29;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Mask blur for active recall */
+    .recall-blur {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.25s ease;
+    }
+    .recall-blur:hover, .recall-revealed {
+      filter: blur(0px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2EDE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4BDB0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E9689;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-herb text-paper shadow-md border-b border-herbLight/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cinnabar flex items-center justify-center shadow-inner font-serif-tc text-xl font-bold text-paper">
+              方
+            </div>
+            <div>
+              <h1 class="font-serif-tc text-lg sm:text-xl font-bold tracking-wide leading-tight">
+                方舟 PharmFormula
+              </h1>
+              <p class="text-xs text-paper/75">台灣藥師國考中藥學・84首核心方劑互動系統</p>
+            </div>
+          </div>
+          <!-- Progress Badge Mobile -->
+          <div class="md:hidden text-xs bg-herbLight/70 px-2.5 py-1 rounded-full">
+            已掌握 <span id="masteredCountMobile" class="font-bold text-amber-300">0</span>/84
+          </div>
+        </div>
+
+        <!-- Nav Tabs -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="mainNav">
+          <button data-tab="basics" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+            1. 零基礎導論
+          </button>
+          <button data-tab="explorer" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+            2. 視覺化拆解室 (84)
+          </button>
+          <button data-tab="relations" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+            3. 母方衍生與PK
+          </button>
+          <button data-tab="review" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+            4. 國考衝刺複習
+          </button>
+        </nav>
+
+        <!-- Progress Badge Desktop -->
+        <div class="hidden md:flex items-center gap-3 text-xs">
+          <div class="bg-herbLight/60 px-3 py-1.5 rounded-full flex items-center gap-2 border border-paper/15">
+            <span>國考進度</span>
+            <span id="masteredCountDesktop" class="font-bold text-amber-300 text-sm">0 / 84</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-ink text-paper px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium pointer-events-none">
+    提示訊息
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =========================================================
+         TAB 1: 零基礎導論 (BASICS)
+    ========================================================== -->
+    <section id="tab-basics" class="tab-panel hidden space-y-8">
+      <!-- Intro Hero -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-paperDark">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-herb/10 text-herb text-xs font-semibold">零基礎起跑線</span>
+            <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-ink">先懂「配伍邏輯」，再背方劑快十倍</h2>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              方劑不是單味藥的隨機堆砌，而是依照「辨證立法的八法」與「君臣佐使」嚴密組織的作戰團隊。點擊下方卡片互動，5 分鐘建立藥學系必備的總論底層觀念。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('explorer')" class="px-5 py-2.5 bg-herb hover:bg-herbLight text-paper rounded-xl text-sm font-semibold shadow-sm transition">
+              直接進入 84 首拆解室 →
+            </button>
+            <button onclick="switchTab('review')" class="px-5 py-2.5 bg-paperDark hover:bg-amberHerb/20 text-ink rounded-xl text-sm font-semibold transition">
+              測試我的國考程度
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 君臣佐使 Interactive Cards -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-tc text-xl font-bold text-herb flex items-center gap-2">
+            <span class="w-1.5 h-6 bg-cinnabar rounded-full inline-block"></span>
+            組方原則：君、臣、佐、使（點擊切換詳解）
+          </h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="roleCardsContainer">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- 治法與八法 Interactive Grid -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-serif-tc text-xl font-bold text-herb flex items-center gap-2">
+            <span class="w-1.5 h-6 bg-amberHerb rounded-full inline-block"></span>
+            清・程鐘齡《醫學心悟》治療八法
+          </h3>
+          <span class="text-xs text-inkMuted">點擊各法查看定義、代表方劑與國考考點</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="eightMethodsGrid">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="eightMethodDetail" class="bg-white rounded-2xl p-5 border border-paperDark shadow-sm">
+          <!-- Selected method detail -->
+        </div>
+      </div>
+
+      <!-- 國考三大防呆加分區 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-paperDark shadow-sm">
+          <div class="text-cinnabar font-bold text-sm mb-2">📌 國考必背特殊劑量比例</div>
+          <ul class="text-sm space-y-1.5 text-inkMuted">
+            <li><strong class="text-ink">當歸補血湯</strong>：黃耆：當歸 ＝ <span class="text-cinnabar font-bold">5：1</span></li>
+            <li><strong class="text-ink">左金丸</strong>：黃連：吳茱萸 ＝ <span class="text-cinnabar font-bold">6：1</span></li>
+            <li><strong class="text-ink">六一散</strong>：滑石：甘草 ＝ <span class="text-cinnabar font-bold">6：1</span></li>
+            <li><strong class="text-ink">六味地黃丸</strong>：熟地:山萸:山藥:澤:丹:苓 ＝ <span class="text-cinnabar font-bold">8:4:4:3:3:3</span></li>
+            <li><strong class="text-ink">補陽還五湯</strong>：重用生黃耆 <span class="text-cinnabar font-bold">四兩</span>（與活血藥極大比例）</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-paperDark shadow-sm">
+          <div class="text-herb font-bold text-sm mb-2">🔥 必考特殊煎服法</div>
+          <ul class="text-sm space-y-1.5 text-inkMuted">
+            <li><strong class="text-ink">麻黃湯</strong>：先煮麻黃，去上沫，內諸藥。</li>
+            <li><strong class="text-ink">桂枝湯</strong>：服後啜熱稀粥，溫覆令微似汗。</li>
+            <li><strong class="text-ink">大承氣湯</strong>：先煎厚朴、枳實，後下大黃，溶服芒硝。</li>
+            <li><strong class="text-ink">銀翹散</strong>：芳香解表，不可久煎（香氣大出即取服）。</li>
+            <li><strong class="text-ink">十棗湯</strong>：清晨空腹，大棗煎湯送服藥末（峻下防傷胃）。</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-paperDark shadow-sm">
+          <div class="text-indigoHerb font-bold text-sm mb-2">🔄 方劑變化三形式</div>
+          <ul class="text-sm space-y-1.5 text-inkMuted">
+            <li><strong class="text-ink">藥味加減</strong>：桂枝湯 ＋ 葛根 ＝ 桂枝加葛根湯（主證未變，兼證變）。</li>
+            <li><strong class="text-ink">藥量加減</strong>：小承氣湯 vs 厚朴三物湯（藥味全同，君臣易位）。</li>
+            <li><strong class="text-ink">劑型更換</strong>：理中丸改理中湯（湯者蕩也起效快；丸者緩也治本）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 視覺化拆解室 (EXPLORER - 84 FORMULAS)
+    ========================================================== -->
+    <section id="tab-explorer" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Sidebar: Filter & Formula List -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-paperDark shadow-sm overflow-hidden flex flex-col max-h-[82vh]">
+          <div class="p-4 border-b border-paperDark space-y-3 bg-paper/50">
+            <!-- Search Input -->
+            <div class="relative">
+              <input
+                type="text"
+                id="formulaSearchInput"
+                placeholder="搜尋方名、藥材、口訣或症狀（如：往來寒熱）..."
+                class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-paperDark rounded-xl focus:outline-none focus:ring-2 focus:ring-herb/40"
+              />
+              <svg class="w-4 h-4 text-inkMuted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+              </svg>
+            </div>
+
+            <!-- Category Select & Quick Filters -->
+            <div class="flex items-center gap-2">
+              <select id="categoryFilter" class="flex-1 text-xs sm:text-sm bg-white border border-paperDark rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-herb/40">
+                <!-- Options populated by JS -->
+              </select>
+              <button id="filterStarredBtn" class="px-2.5 py-1.5 text-xs rounded-lg border border-paperDark bg-white hover:bg-amberHerb/10 transition whitespace-nowrap">
+                ★ 收藏
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-inkMuted">
+              <span>顯示 <strong id="filteredCount" class="text-herb">84</strong> 首方劑</span>
+              <span>★★★★★ = 國考最高頻</span>
+            </div>
+          </div>
+
+          <!-- Scrollable List -->
+          <div id="formulaListContainer" class="overflow-y-auto divide-y divide-paperDark/60 flex-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right Main Panel: Visual Formula Breakdown -->
+        <div class="lg:col-span-8 space-y-5" id="formulaDetailPanel">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: 母方衍生與 PK 擂台 (RELATIONS)
+    ========================================================== -->
+    <section id="tab-relations" class="tab-panel hidden space-y-8">
+      <!-- Formula Family Trees -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-tc text-2xl font-bold text-herb">母方衍生樹狀圖（Formula Tree）</h2>
+            <p class="text-sm text-inkMuted">背懂 1 個基礎母方，靠加減公式瞬間串起整個家族！點擊衍生方可直接跳轉拆解室。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="familyTreesContainer">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Confusing Formula PK Arena -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-serif-tc text-2xl font-bold text-cinnabar">易混淆方劑 PK 擂台</h2>
+          <p class="text-sm text-inkMuted">台灣藥師國考最愛出「方名相似」或「主治相近」的比較題，以下高亮核心差異點。</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="pkSelectorButtons">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="pkComparisonContainer" class="bg-white rounded-2xl border border-paperDark shadow-sm p-5 overflow-x-auto">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 國考衝刺複習 (REVIEW: FLASHCARDS & QUIZ)
+    ========================================================== -->
+    <section id="tab-review" class="tab-panel hidden space-y-6">
+      <!-- Sub-mode Switcher -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-paperDark shadow-sm">
+        <div class="flex gap-2">
+          <button id="subModeFlashcardBtn" class="px-4 py-2 rounded-xl text-sm font-semibold transition">
+            🃏 3D 智慧記憶閃卡
+          </button>
+          <button id="subModeQuizBtn" class="px-4 py-2 rounded-xl text-sm font-semibold transition">
+            📝 國考單選快問快答
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select id="reviewCategoryFilter" class="bg-paper border border-paperDark rounded-lg px-2.5 py-1.5 text-xs sm:text-sm">
+            <!-- Populated by JS -->
+          </select>
+          <select id="reviewStatusFilter" class="bg-paper border border-paperDark rounded-lg px-2.5 py-1.5 text-xs sm:text-sm">
+            <option value="all">全部狀態</option>
+            <option value="unmastered">僅尚未掌握</option>
+            <option value="starred">僅重點收藏 ★</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SUB-MODE A: 3D FLASHCARDS -->
+      <div id="flashcardSection" class="space-y-5">
+        <div class="max-w-2xl mx-auto">
+          <!-- Progress Bar -->
+          <div class="flex items-center justify-between text-xs text-inkMuted mb-2">
+            <span id="flashcardCounter">卡片 1 / 84</span>
+            <span class="hidden sm:inline">快捷鍵：<kbd class="px-1.5 py-0.5 bg-paperDark rounded">Space</kbd> 翻面・<kbd class="px-1.5 py-0.5 bg-paperDark rounded">1</kbd> 忘記・<kbd class="px-1.5 py-0.5 bg-paperDark rounded">2</kbd> 模糊・<kbd class="px-1.5 py-0.5 bg-paperDark rounded">3</kbd> 掌握</span>
+          </div>
+
+          <!-- 3D Card Wrapper -->
+          <div class="perspective-1000 w-full h-96 cursor-pointer select-none" id="flashcardContainer">
+            <div id="flashcardInner" class="relative w-full h-full transition-transform duration-500 preserve-3d">
+              <!-- Front Face -->
+              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-paperDark shadow-md p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fcCategory" class="px-3 py-1 rounded-full bg-herb/10 text-herb text-xs font-semibold">解表劑</span>
+                  <span id="fcStars" class="text-amberHerb text-sm">★★★★★</span>
+                </div>
+                <div class="text-center space-y-3 my-auto">
+                  <div class="text-xs text-inkMuted tracking-widest uppercase">請回想此方的【君藥、組成口訣與核心證型】</div>
+                  <h3 id="fcName" class="font-serif-tc text-4xl sm:text-5xl font-bold text-ink">麻黃湯</h3>
+                  <div id="fcHintBadge" class="inline-block px-3 py-1 bg-paperDark/70 rounded-lg text-xs text-inkMuted">
+                    點擊卡片或按 Space 鍵翻面看解答
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-inkMuted border-t border-paperDark pt-3">
+                  <span id="fcStatusText">狀態：尚未掌握</span>
+                  <button id="fcStarToggle" type="button" class="text-amberHerb hover:underline font-medium">☆ 加入重點收藏</button>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-paper rounded-3xl border-2 border-herb/40 shadow-md p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between border-b border-paperDark pb-2">
+                    <h4 id="fcBackName" class="font-serif-tc text-2xl font-bold text-herb">麻黃湯</h4>
+                    <span id="fcBackKing" class="px-2.5 py-1 rounded-lg bg-cinnabar text-paper text-xs font-bold">君藥：麻黃</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-inkMuted mb-1">背誦口訣與完整組成</div>
+                    <p id="fcBackMnemonic" class="text-sm font-bold text-herb mb-1"></p>
+                    <p id="fcBackHerbs" class="text-sm text-ink leading-relaxed"></p>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-inkMuted mb-1">主治與國考辨證題眼</div>
+                    <p id="fcBackIndication" class="text-sm text-ink font-medium"></p>
+                    <div id="fcBackSymptoms" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                  </div>
+                  <div id="fcBackPrepWrap" class="bg-white/80 rounded-xl p-2.5 border border-paperDark text-xs text-inkMuted">
+                    <strong class="text-cinnabar">考點備註：</strong><span id="fcBackPrep"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SRS Action Controls -->
+          <div class="grid grid-cols-3 gap-3 mt-5">
+            <button id="srsAgainBtn" class="py-3 rounded-xl bg-cinnabar/10 hover:bg-cinnabar/20 text-cinnabar font-bold text-sm transition border border-cinnabar/20">
+              1. 忘記了 (標記收藏)
+            </button>
+            <button id="srsHardBtn" class="py-3 rounded-xl bg-amberHerb/15 hover:bg-amberHerb/25 text-amber-800 font-bold text-sm transition border border-amberHerb/30">
+              2. 模糊 (稍後再考)
+            </button>
+            <button id="srsGoodBtn" class="py-3 rounded-xl bg-herb hover:bg-herbLight text-paper font-bold text-sm transition shadow-sm">
+              3. 已掌握 ✓
+            </button>
+          </div>
+
+          <div class="flex justify-between items-center mt-4 text-xs text-inkMuted">
+            <button id="fcPrevBtn" class="px-3 py-1.5 rounded-lg bg-white border border-paperDark hover:bg-paperDark">← 上一張</button>
+            <button id="fcShuffleBtn" class="px-3 py-1.5 rounded-lg bg-white border border-paperDark hover:bg-paperDark">🔀 隨機洗牌</button>
+            <button id="fcNextBtn" class="px-3 py-1.5 rounded-lg bg-white border border-paperDark hover:bg-paperDark">下一張 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-MODE B: NATIONAL EXAM QUIZ -->
+      <div id="quizSection" class="hidden max-w-2xl mx-auto space-y-5">
+        <div class="bg-white rounded-3xl border border-paperDark shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-paperDark pb-3">
+            <span id="quizBadge" class="px-3 py-1 rounded-full bg-indigoHerb/10 text-indigoHerb text-xs font-bold">辨證選方題</span>
+            <div class="text-sm font-semibold text-herb">
+              連對：<span id="quizStreak" class="text-cinnabar">0</span> ｜ 累計得分：<span id="quizScore">0</span> / <span id="quizTotal">0</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 id="quizQuestion" class="text-lg sm:text-xl font-bold text-ink leading-relaxed">
+              題目載入中...
+            </h3>
+            <p id="quizSubHint" class="text-xs text-inkMuted"></p>
+          </div>
+
+          <div id="quizOptions" class="grid grid-cols-1 gap-3">
+            <!-- 4 options rendered by JS -->
+          </div>
+
+          <!-- Explanation Box -->
+          <div id="quizFeedback" class="hidden rounded-2xl p-4 text-sm space-y-2">
+            <div id="quizFeedbackTitle" class="font-bold"></div>
+            <p id="quizFeedbackBody" class="leading-relaxed"></p>
+            <div class="pt-2">
+              <button id="quizNextBtn" class="px-5 py-2 bg-herb hover:bg-herbLight text-paper rounded-xl text-sm font-semibold transition">
+                下一題 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-paperDark/60 border-t border-paperDark py-4 text-center text-xs text-inkMuted mt-8">
+    方舟 PharmFormula｜專為台灣藥學系與中藥國考準備設計・學習進度自動儲存在您的瀏覽器中（LocalStorage）
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION DATA & LOGIC
+  ========================================================== -->
+  <script>
+    /**
+     * 1. 君臣佐使基礎資料
+     */
+    const ROLES_INFO = [
+      {
+        role: '君藥 (Monarch)',
+        badge: 'bg-cinnabar text-paper',
+        bg: 'bg-cinnabar/10 border-cinnabar/30 text-cinnabar',
+        short: '針對主病或主證起主要治療作用的藥物',
+        detail: '方劑中藥力居首、不可或缺的核心藥物。背誦方劑時，第一時間先抓出「君藥」，就能推導出整個方劑的大方向。',
+        example: '例：麻黃湯中的「麻黃」（發汗解表、宣肺平喘）'
+      },
+      {
+        role: '臣藥 (Minister)',
+        badge: 'bg-amberHerb text-white',
+        bg: 'bg-amberHerb/10 border-amberHerb/30 text-amber-900',
+        short: '輔助君藥加強療效，或治療兼病/兼證',
+        detail: '分為兩類：(1) 輔助君藥增強對主病的治療力（相須/相使）；(2) 針對重要的兼病或兼證起主要治療作用。',
+        example: '例：麻黃湯中的「桂枝」（助麻黃發汗解表、溫通經脈）'
+      },
+      {
+        role: '佐藥 (Assistant)',
+        badge: 'bg-indigoHerb text-paper',
+        bg: 'bg-indigoHerb/10 border-indigoHerb/30 text-indigoHerb',
+        short: '分三種：佐助、佐製、反佐（國考超愛考！）',
+        detail: '① 佐助藥：協助君臣加強療效或治次要兼證；② 佐製藥：消除或減緩君臣藥的毒性與烈性；③ 反佐藥：病重邪甚時配伍與君藥性味相反之藥，防止格拒。',
+        example: '例：十棗湯中的「大棗」（佐製：緩和甘遂、大戟、芫花之峻烈毒性）'
+      },
+      {
+        role: '使藥 (Envoy)',
+        badge: 'bg-herb text-paper',
+        bg: 'bg-herb/10 border-herb/30 text-herb',
+        short: '分兩種：引經藥、調和藥',
+        detail: '① 引經藥：引導方中諸藥直達病所（如歸經導向）；② 調和藥：調和方中諸藥的寒熱溫涼與烈性，使其協同發揮作用。',
+        example: '例：補中益氣湯的「升麻、柴胡」（引經升陽）；炙甘草（調和諸藥）'
+      }
+    ];
+
+    /**
+     * 2. 治療八法資料（清・程鐘齡《醫學心悟》）
+     */
+    const EIGHT_METHODS = [
+      { name: '汗法', sub: '解表劑', desc: '通過開泄腠理、調和營衛、發汗祛邪，使在表之外感六淫之邪隨汗而解的治法。', reps: ['麻黃湯', '桂枝湯', '銀翹散'], key: '適用於外感表證（惡寒發熱、脈浮）。注意「微似汗」即可，不可大汗淋漓傷津耗氣。' },
+      { name: '吐法', sub: '涌吐劑', desc: '通過涌吐，使停留在咽喉、胸膈、胃脘的痰涎、宿食或毒物從口吐出的治法。', reps: ['瓜蒂散'], key: '屬急救性質，病邪在上且體實者方可用，中病即止，體虛孕婦忌用。' },
+      { name: '下法', sub: '瀉下劑', desc: '通過蕩滌腸胃、瀉出腸中積滯，使停留於腸胃的宿食、燥屎、實熱、冷積、瘀血、水飲從下而去的治法。', reps: ['大承氣湯', '麻子仁丸', '十棗湯'], key: '分寒下、溫下、潤下、逐水、攻補兼施五類。' },
+      { name: '和法', sub: '和解劑', desc: '通過和解或調和作用，使半表半裡之邪，或臟腑、陰陽、表裡失和之證得以解除的治法。', reps: ['小柴胡湯', '逍遙散', '半夏瀉心湯'], key: '國考最愛考！包含「和解少陽」、「調和肝脾」、「調和腸胃」三大類。' },
+      { name: '溫法', sub: '溫裡劑', desc: '通過溫裡祛寒作用，以治療裡寒證的治法（溫中祛寒、回陽救逆、溫經散寒）。', reps: ['理中丸', '四逆湯', '當歸四逆湯'], key: '真熱假寒證（陽盛格陰）嚴禁使用溫法！' },
+      { name: '清法', sub: '清熱劑', desc: '通過清熱、瀉火、解毒、涼血等作用，以清除裡熱之邪的治法。', reps: ['白虎湯', '龍膽瀉肝湯', '清營湯'], key: '遵循「熱者寒之」，分清氣分熱、營分熱、血分熱、臟腑實火與虛熱。' },
+      { name: '消法', sub: '消導劑', desc: '通過消食導滯、行氣活血、化痰利水、驅蟲等方法，使氣、血、痰、食、水、蟲等有形實邪漸消緩散。', reps: ['保和丸', '枳實導滯丸'], key: '消法與下法不同：下法猛峻攻逐（急證）；消法漸消緩散（慢性積聚）。' },
+      { name: '補法', sub: '補益劑', desc: '通過補益人體氣、血、陰、陽之不足，治療各種虛證的治法。', reps: ['四君子湯', '四物湯', '六味地黃丸', '補中益氣湯'], key: '注意「虛不受補」與「補氣生血（黃耆:當歸=5:1）」、「陰中求陽」配伍原理。' }
+    ];
+
+    /**
+     * 3. 台灣藥師國考必考 84 首核心方劑完整資料庫
+     * 格式: { id, name, cat, stars, mnemonic, herbs: [[藥名, 地位, 說明]], indication, symptoms: [], prep }
+     */
+    const RAW_FORMULAS = [
+      // 一、解表劑 (9)
+      { id: 1, name: '麻黃湯', cat: '解表劑', stars: 5, mnemonic: '麻桂杏草', herbs: [['麻黃','君','發汗解表、宣肺平喘'],['桂枝','臣','溫經散寒、助麻黃發汗'],['杏仁','佐','降利肺氣、與麻黃一宣一降'],['炙甘草','使','調和諸藥、緩麻桂峻烈']], indication: '外感風寒表實證', symptoms: ['惡寒發熱','頭身疼痛','無汗而喘','脈浮緊'], prep: '先煮麻黃，去上沫，內諸藥；溫覆取微汗。' },
+      { id: 2, name: '桂枝湯', cat: '解表劑', stars: 5, mnemonic: '桂芍草薑棗', herbs: [['桂枝','君','解肌發表、散外感風寒'],['芍藥','臣','益陰斂營、與桂枝散收並用'],['生薑','佐','助桂枝解表散寒、和胃止嘔'],['大棗','佐','益氣補中、助芍藥和營'],['炙甘草','使','調和諸藥、合桂枝辛甘化陽']], indication: '外感風寒表虛證（營衛不和）', symptoms: ['發熱頭痛','汗出惡風','鼻鳴乾嘔','脈浮緩'], prep: '服藥後啜熱稀粥一升餘，以助藥力，溫覆令微似汗。' },
+      { id: 3, name: '九味羌活湯', cat: '解表劑', stars: 4, mnemonic: '羌防蒼細川白芷，生地黃芩甘草配', herbs: [['羌活','君','散太陽風寒濕邪、利關節止痛'],['防風','臣','祛風勝濕、助羌活解表'],['蒼朮','臣','發汗祛濕、運脾'],['細辛、川芎、白芷','佐','散寒止痛（分入少陰、厥陰、陽明經）'],['生地、黃芩','佐','清泄裡熱、防辛溫燥烈傷津'],['甘草','使','調和諸藥']], indication: '外感風寒濕邪，內有蘊熱證', symptoms: ['惡寒發熱','無汗頭痛','肢體痠楚疼痛','口苦微渴'], prep: '分經論治代表方（羌活太陽、白芷陽明、柴胡/黃芩少陽、細辛少陰、川芎厥陰）。' },
+      { id: 4, name: '小青龍湯', cat: '解表劑', stars: 5, mnemonic: '麻桂薑辛五半芍草', herbs: [['麻黃','君','發汗解表、宣肺平喘'],['桂枝','君','化氣行水、助麻黃解表'],['乾薑、細辛','臣','溫肺化飲、助麻桂解表'],['五味子','佐','斂肺止咳、防肺氣耗散'],['半夏','佐','燥濕化痰、和胃降逆'],['白芍','佐','養血和營、制諸藥溫燥'],['炙甘草','使','益氣和中、調和諸藥']], indication: '外寒內飲證', symptoms: ['惡寒發熱','無汗喘咳','痰多而稀','舌苔白滑','脈浮'], prep: '溫肺化飲核心配伍：乾薑、細辛（散）配五味子（收）、白芍（斂）。' },
+      { id: 5, name: '銀翹散', cat: '解表劑', stars: 5, mnemonic: '銀翹桔薄竹，草芥豉牛蒡', herbs: [['金銀花','君','辛涼透表、清熱解毒'],['連翹','君','清熱解毒、輕宣透表'],['薄荷、牛蒡子','臣','疏散風熱、清利頭目咽喉'],['荊芥穗、淡豆豉','臣','辛散透邪、助君藥開皮毛'],['竹葉、蘆根','佐','清熱生津止渴'],['桔梗、生甘草','佐使','宣肺利咽、清熱解毒']], indication: '溫病初起（辛涼平劑）', symptoms: ['發熱微惡風寒','無汗或有汗不暢','口渴咽痛','舌尖紅','脈浮數'], prep: '不可久煎！香氣大出，即取服，勿過煮。' },
+      { id: 6, name: '桑菊飲', cat: '解表劑', stars: 5, mnemonic: '桑菊杏桔連薄蘆草', herbs: [['桑葉','君','疏散上焦風熱、清肺潤燥'],['菊花','君','疏風清熱、肅降肺氣'],['杏仁、桔梗','臣','一宣一降、復肺氣宣降止咳'],['連翹、薄荷','臣','透散風熱、清熱解毒'],['蘆根','佐','清熱生津止渴'],['生甘草','使','調和諸藥、合桔梗利咽']], indication: '風溫初起（辛涼輕劑）', symptoms: ['但咳','身熱不甚','口微渴','脈浮數'], prep: '與銀翹散對比：銀翹散清熱解毒力強（發熱咽痛重）；桑菊飲宣肺止咳力強（但咳身熱輕）。' },
+      { id: 7, name: '麻杏甘石湯', cat: '解表劑', stars: 5, mnemonic: '麻黃石膏杏仁甘草', herbs: [['麻黃','君','宣肺平喘、開泄肺氣'],['石膏','君','清泄肺胃之熱（用量倍於麻黃）'],['杏仁','臣','降利肺氣、助麻黃平喘'],['炙甘草','佐使','益氣和中、調和寒溫']], indication: '外感風邪，邪熱壅肺證', symptoms: ['身熱不解','咳逆氣急','甚則鼻煽','口渴','有汗或無汗','脈滑數'], prep: '麻黃湯去桂枝加石膏而成，化辛溫為辛涼，石膏用量通常為麻黃2倍。' },
+      { id: 8, name: '敗毒散', cat: '解表劑', stars: 4, mnemonic: '人參敗毒草苓芎，羌獨柴前枳桔同', herbs: [['羌活、獨活','君','發散風寒濕邪（上下表裡分消）'],['川芎、柴胡','臣','行氣活血、疏散風邪'],['枳殼、桔梗','佐','一升一降、寬胸利氣'],['前胡、茯苓','佐','化痰止咳、滲濕健脾'],['人參','佐','扶正祛邪、防發散傷正'],['甘草','使','調和諸藥']], indication: '氣虛外感風寒濕表證（逆流挽舟法）', symptoms: ['憎寒壯熱','頭項強痛','肢體痠痛','無汗鼻塞','脈浮按之無力'], prep: '喻嘉言用本方治外邪陷裡之痢疾，稱為「逆流挽舟法」。' },
+      { id: 9, name: '參蘇飲', cat: '解表劑', stars: 3, mnemonic: '參蘇飲內用陳皮，枳殼前胡半夏宜，乾葛木香甘桔茯', herbs: [['紫蘇葉、葛根','君','疏風散寒、解肌透邪'],['前胡、半夏、桔梗','臣','宣肺化痰、止咳降氣'],['人參、茯苓、甘草','佐','益氣健脾、扶正祛邪'],['陳皮、枳殼、木香','佐','理氣寬胸、化滯消痰']], indication: '氣虛外感風寒，內有痰濕證', symptoms: ['惡寒發熱','無汗頭痛','咳痰色白','胸脘滿悶','氣短懶言'], prep: '扶正解表代表方，兼顧益氣與理氣化痰。' },
+
+      // 二、瀉下劑 (6)
+      { id: 10, name: '大承氣湯', cat: '瀉下劑', stars: 5, mnemonic: '大黃厚朴枳實芒硝', herbs: [['大黃','君','瀉熱通便、蕩滌腸胃'],['芒硝','臣','瀉熱軟堅、潤燥通便'],['厚朴','佐','行氣散滿、除脘腹脹滿'],['枳實','佐','破氣消痞、助硝黃推蕩']], indication: '陽明腑實證（峻下熱結）', symptoms: ['大便不通','頻轉矢氣','脘腹痞滿','腹痛拒按','潮熱譫語','舌苔黃燥起刺','脈沉實'], prep: '先煎厚朴、枳實，後下大黃，溶服芒硝。主治「痞、滿、燥、實」四症俱全。' },
+      { id: 11, name: '小承氣湯', cat: '瀉下劑', stars: 4, mnemonic: '大黃厚朴枳實', herbs: [['大黃','君','瀉熱通便、蕩滌實熱'],['厚朴','臣','行氣除滿'],['枳實','臣','破氣消痞']], indication: '陽明腑實輕證（輕下熱結）', symptoms: ['譫語','潮熱','大便秘結','胸腹痞滿','舌苔老黃','脈滑而疾'], prep: '大承氣湯去芒硝，且厚朴、枳實減量；三藥同煎。重在「痞、滿」而燥實較輕。' },
+      { id: 12, name: '調胃承氣湯', cat: '瀉下劑', stars: 4, mnemonic: '大黃芒硝炙甘草', herbs: [['大黃','君','瀉熱通便'],['芒硝','臣','瀉熱軟堅潤燥'],['炙甘草','佐使','緩急和中、防硝黃峻下傷胃']], indication: '陽明病胃腸燥熱證（緩下熱結）', symptoms: ['蒸蒸發熱','腹脹滿','大便不通','口渴心煩','脈滑數'], prep: '重在「燥、實」而無痞滿；少少溫服之。' },
+      { id: 13, name: '溫脾湯', cat: '瀉下劑', stars: 4, mnemonic: '附子乾薑人參甘草大黃', herbs: [['附子、乾薑','君','溫陽散寒、暖脾胃（以附子為主）'],['大黃','臣','蕩滌腸胃、攻下冷積'],['人參、甘草','佐使','益氣補脾、扶正防傷']], indication: '陽虛寒積證（溫下代表方）', symptoms: ['腹痛便秘','臍下絞痛','繞臍不止','手足不溫','苔白不渴','脈沉弦而遲'], prep: '四逆湯＋人參、大黃而成；去寒積而不傷正氣。' },
+      { id: 14, name: '麻子仁丸', cat: '瀉下劑', stars: 5, mnemonic: '小承氣＋麻仁芍藥杏仁白蜜', herbs: [['火麻仁','君','潤腸通便'],['杏仁、白芍','臣','降氣潤腸、養陰和裡'],['大黃、枳實、厚朴','佐','輕下熱結、行氣除滿（小承氣湯）'],['白蜜','使','潤燥滑腸、調和諸藥']], indication: '腸胃燥熱之脾約證（潤下代表方）', symptoms: ['大便乾結','小便頻數','脘腹微滿'], prep: '潤下法代表方，寓攻於潤，下不傷正。' },
+      { id: 15, name: '十棗湯', cat: '瀉下劑', stars: 4, mnemonic: '甘遂大戟芫花大棗', herbs: [['甘遂','君','善行經隧水濕'],['大戟','臣','善泄臟腑水濕'],['芫花','臣','善消胸脅伏飲痰癖'],['大棗','佐使','益氣護胃、緩和諸藥峻烈毒性（佐製）']], indication: '懸飲、水腫實證（峻下逐水）', symptoms: ['咳唾胸脅引痛','心下痞硬滿','乾嘔短氣','一身悉腫'], prep: '三藥等分為末，清晨空腹以大棗十枚煎湯送服；得快下利後糜粥自養。' },
+
+      // 三、和解劑 (6)
+      { id: 16, name: '小柴胡湯', cat: '和解劑', stars: 5, mnemonic: '柴芩參半草薑棗', herbs: [['柴胡','君','透泄少陽之邪、疏暢氣機'],['黃芩','臣','清泄少陽相火（與柴胡一散一清）'],['半夏、生薑','佐','和胃降逆止嘔'],['人參、大棗、炙甘草','佐使','益氣健脾、扶正祛邪防傳裡']], indication: '傷寒少陽證（和解少陽）', symptoms: ['往來寒熱','胸脅苦滿','默默不欲飲食','心煩喜嘔','口苦咽乾目眩','脈弦'], prep: '柴胡用量重（半斤），黃芩三兩；和解少陽第一方。' },
+      { id: 17, name: '大柴胡湯', cat: '和解劑', stars: 4, mnemonic: '柴芩半芍薑棗大黃枳實', herbs: [['柴胡','君','和解少陽、透泄邪熱'],['黃芩','臣','清少陽鬱熱'],['大黃、枳實','臣','內瀉陽明熱結、行氣消痞'],['芍藥','佐','柔肝緩急止痛'],['半夏、生薑、大棗','佐使','和胃降逆止嘔']], indication: '少陽陽明合病（表裡雙解）', symptoms: ['往來寒熱','胸脅苦滿','嘔不止','鬱鬱微煩','心下痞硬或滿痛','大便秘結或協熱下利'], prep: '小柴胡湯去人參、炙甘草，加大黃、枳實、芍藥而成。' },
+      { id: 18, name: '逍遙散', cat: '和解劑', stars: 5, mnemonic: '柴歸芍朮苓草薄薑', herbs: [['柴胡','君','疏肝解鬱、條達肝氣'],['當歸、白芍','臣','養血柔肝（補肝體以助肝用）'],['白朮、茯苓、炙甘草','佐','健脾益氣、實土禦木'],['薄荷、煨生薑','使','助柴胡疏肝散鬱、溫胃和中']], indication: '肝鬱血虛脾弱證（調和肝脾）', symptoms: ['兩脅作痛','頭痛目眩','口燥咽乾','神疲食少','月經不調','乳房脹痛','脈弦而虛'], prep: '加牡丹皮、梔子即為「加味逍遙散（丹梔逍遙散）」，治肝鬱化火。' },
+      { id: 19, name: '痛瀉要方', cat: '和解劑', stars: 4, mnemonic: '白朮白芍陳皮防風', herbs: [['白朮','君','燥濕健脾、補土抑木'],['白芍','臣','養血柔肝、緩急止痛'],['陳皮','佐','理氣醒脾、燥濕和中'],['防風','佐使','散肝舒脾、勝濕止瀉（脾經引經藥）']], indication: '肝脾不和之痛瀉證', symptoms: ['腸鳴腹痛','大便泄瀉','瀉必腹痛','瀉後痛緩','脈弦而緩'], prep: '痛瀉要方中防風為「散肝舒脾」之關鍵使藥。' },
+      { id: 20, name: '四逆散', cat: '和解劑', stars: 5, mnemonic: '柴胡白芍枳實炙甘草', herbs: [['柴胡','君','透邪解鬱、疏肝升陽'],['白芍','臣','養血斂陰、柔肝緩急'],['枳實','佐','理氣解鬱、泄熱破結（與柴胡一升一降）'],['炙甘草','使','調和諸藥、益脾和中']], indication: '陽鬱厥逆證、肝脾氣鬱證', symptoms: ['手足不溫（陽鬱厥逆）','或腹痛','或泄利下重','脈弦'], prep: '與四逆湯嚴格區分！四逆散治「熱厥/陽鬱厥」，身不惡寒反煩渴。' },
+      { id: 21, name: '半夏瀉心湯', cat: '和解劑', stars: 5, mnemonic: '半夏黃芩黃連乾薑人參大棗炙甘草', herbs: [['半夏','君','散結除痞、降逆止嘔'],['黃芩、黃連','臣','苦寒泄熱開痞'],['乾薑','臣','辛溫散寒（與芩連辛開苦降、寒熱並用）'],['人參、大棗、炙甘草','佐使','益氣補脾和中']], indication: '寒熱錯雜之痞證（調和腸胃）', symptoms: ['心下痞滿而不痛','嘔吐','腸鳴下利','舌苔膩而微黃'], prep: '「辛開苦降、寒熱並用、補瀉兼施」代表方；小柴胡湯去柴胡、生薑，加黃連、乾薑。' },
+
+      // 四、清熱劑 (9)
+      { id: 22, name: '白虎湯', cat: '清熱劑', stars: 5, mnemonic: '石膏知母炙甘草粳米', herbs: [['石膏','君','辛甘大寒、清陽明氣分大熱'],['知母','臣','苦寒質潤、助石膏清熱且滋陰潤燥'],['炙甘草、粳米','佐使','益胃護津、防大寒傷中']], indication: '陽明氣分熱盛證', symptoms: ['大熱','大汗','大渴引飲','脈洪大有力（四大症）'], prep: '加人參即為「白虎加人參湯」，治氣分熱盛兼氣津兩傷。' },
+      { id: 23, name: '清營湯', cat: '清熱劑', stars: 5, mnemonic: '犀地玄竹麥，銀連丹參連', herbs: [['水牛角（原犀角）','君','清營涼血解毒'],['生地、玄參、麥冬','臣','清熱養陰生津（滋營陰）'],['銀花、連翹、竹葉心','佐','清熱解毒、透熱轉氣（使入營之邪透出氣分）'],['黃連、丹參','佐','清心除煩、活血散瘀']], indication: '熱入營分證', symptoms: ['身熱夜甚','神煩少寐','時有譫語','斑疹隱隱','舌絳而乾','脈細數'], prep: '體現葉天士「入營猶可透熱轉氣」治法（銀花、連翹、竹葉心）。' },
+      { id: 24, name: '犀角地黃湯', cat: '清熱劑', stars: 4, mnemonic: '水牛角生地赤芍牡丹皮', herbs: [['水牛角（原犀角）','君','清心涼血解毒'],['生地黃','臣','涼血滋陰止血'],['赤芍、牡丹皮','佐','清熱涼血、活血散瘀（防涼血留瘀）']], indication: '熱入血分證（涼血散瘀）', symptoms: ['吐血、衄血、便血、尿血','斑色紫黑','身熱譫語','舌質深絳'], prep: '涼血與活血並用，使血止而不留瘀。' },
+      { id: 25, name: '黃連解毒湯', cat: '清熱劑', stars: 5, mnemonic: '黃連黃芩黃柏梔子', herbs: [['黃連','君','瀉心火及中焦實火'],['黃芩','臣','清上焦肺火'],['黃柏','佐','瀉下焦相火'],['梔子','佐使','通瀉三焦之火、導熱下行']], indication: '三焦火毒熱盛證（苦寒直折）', symptoms: ['大熱煩躁','口燥咽乾','錯語不眠','吐血衄血','發斑','舌紅苔黃','脈數有力'], prep: '苦寒直折代表方，四藥分瀉上、中、下及三焦火毒。' },
+      { id: 26, name: '涼膈散', cat: '清熱劑', stars: 4, mnemonic: '調胃承氣＋連翹黃芩梔子薄荷竹葉', herbs: [['連翹','君','清熱解毒、輕宣透邪（用量最重）'],['黃芩、梔子、薄荷、竹葉','臣','清泄胸膈鬱熱'],['大黃、芒硝','佐','瀉火通便（導熱下行）'],['甘草、白蜜','佐使','緩急和中、潤燥']], indication: '上中二焦火熱熾盛證（以瀉代清）', symptoms: ['面赤唇焦','胸膈煩熱','口舌生瘡','咽痛吐衄','便秘溲赤'], prep: '體現「以瀉代清」配伍思路（藉調胃承氣湯瀉下以清上中焦火熱）。' },
+      { id: 27, name: '龍膽瀉肝湯', cat: '清熱劑', stars: 5, mnemonic: '龍芩梔澤木車，歸地柴草', herbs: [['龍膽草','君','大苦大寒、上瀉肝膽實火、下清下焦濕熱'],['黃芩、梔子','臣','苦寒瀉火、助君藥清肝膽實火'],['澤瀉、木通、車前子','佐','清熱利濕、導濕熱從小便出'],['當歸、生地黃','佐','養血滋陰（防苦寒燥烈傷肝陰）'],['柴胡、甘草','使','疏暢肝膽氣機、引經調和']], indication: '肝膽實火上炎，或肝經濕熱下注證', symptoms: ['頭痛目赤','脅痛口苦','耳聾耳腫','陰腫陰癢','筋痿陰汗','小便淋濁'], prep: '瀉中有補、降中有升，使苦寒瀉火而不傷陰。' },
+      { id: 28, name: '左金丸', cat: '清熱劑', stars: 5, mnemonic: '黃連吳茱萸 6:1', herbs: [['黃連','君','清瀉肝火、兼清胃熱（用量六倍）'],['吳茱萸','佐','疏肝解鬱、降逆止嘔、反佐制黃連大寒']], indication: '肝火犯胃證', symptoms: ['脅肋疼痛','嘈雜吞酸','嘔吐口苦','舌紅苔黃','脈弦數'], prep: '國考必考比例！黃連：吳茱萸 ＝ 6：1，體現「辛開苦降」與「反佐」法。' },
+      { id: 29, name: '玉女煎', cat: '清熱劑', stars: 4, mnemonic: '石膏熟地麥冬知母牛膝', herbs: [['石膏','君','清陽明胃火有餘'],['熟地黃','臣','滋少陰腎水不足（清胃熱而不傷陰）'],['知母、麥冬','佐','助石膏清熱、助熟地滋陰'],['牛膝','使','導熱下行、引血下行（降上炎之火）']], indication: '胃熱陰虛證（清胃滋陰）', symptoms: ['頭痛牙痛','齒鬆牙衄','煩熱乾渴','舌紅苔黃而乾'], prep: '清熱與滋陰並用，重用石膏清胃火，熟地滋腎陰。' },
+      { id: 30, name: '青蒿鱉甲湯', cat: '清熱劑', stars: 4, mnemonic: '青蒿鱉甲生地知母牡丹皮', herbs: [['鱉甲','君','鹹寒入絡、滋陰退熱'],['青蒿','君','芳香透絡、引邪外出（與鱉甲先入後出）'],['生地、知母','臣','滋陰清熱'],['牡丹皮','佐','清血中伏火']], indication: '溫病後期，邪伏陰分證（養陰透熱）', symptoms: ['夜熱早涼','熱退無汗','舌紅苔少','脈細數'], prep: '「滋清兼備、先入後出」（鱉甲入陰滋陰，青蒿領邪透出）。' },
+
+      // 五、溫裡劑 (5)
+      { id: 31, name: '理中丸', cat: '溫裡劑', stars: 5, mnemonic: '人參乾薑白朮炙甘草', herbs: [['乾薑','君','大辛大熱、溫中散寒'],['人參','臣','大補元氣、健脾益氣'],['白朮','佐','健脾燥濕'],['炙甘草','使','益氣和中、調和諸藥']], indication: '脾胃虛寒證（溫中祛寒）', symptoms: ['脘腹綿綿作痛','喜溫喜按','畏寒肢冷','嘔吐便溏','不渴','舌淡苔白','脈沉細'], prep: '加附子名「附子理中丸」；加桂枝名「桂枝人參湯」。' },
+      { id: 32, name: '小建中湯', cat: '溫裡劑', stars: 5, mnemonic: '桂枝湯倍芍藥加飴糖', herbs: [['飴糖','君','甘溫質潤、溫中補虛、緩急止痛'],['桂枝','臣','溫陽散寒'],['白芍','臣','益陰養血、柔肝緩急（倍用）'],['生薑、大棗、炙甘草','佐使','溫胃和中、益氣建中']], indication: '中焦虛寒，肝脾不和證（溫中補虛）', symptoms: ['腹中拘急疼痛','喜溫喜按','心中悸動','虛煩不寧','面色無華'], prep: '君藥是「飴糖」，不是桂枝或芍藥！體現「甘溫補中、辛甘化陽、酸甘化陰」。' },
+      { id: 33, name: '四逆湯', cat: '溫裡劑', stars: 5, mnemonic: '生附子乾薑炙甘草', herbs: [['生附子','君','大辛大熱、溫壯腎陽、回陽救逆'],['乾薑','臣','溫中散寒、助附子回陽（附子無乾薑不熱）'],['炙甘草','佐使','益氣和中、緩附子乾薑峻烈毒性']], indication: '少陰病心腎陽虛寒厥證（回陽救逆）', symptoms: ['四肢厥逆','惡寒踡臥','神衰欲寐','下利清穀','脈微欲絕'], prep: '附子必「生用」以增強回陽救逆之力。' },
+      { id: 34, name: '當歸四逆湯', cat: '溫裡劑', stars: 5, mnemonic: '桂枝湯去生薑＋當歸細辛通草', herbs: [['當歸','君','補血和血'],['桂枝','君','溫經散寒、溫通血脈'],['細辛','臣','溫經散寒、助桂枝通陽'],['白芍','臣','養血和營、助當歸補血'],['通草','佐','通利血脈'],['大棗、炙甘草','佐使','益氣健脾、助歸芍養血']], indication: '血虛寒厥證（溫經散寒、養血通脈）', symptoms: ['手足厥寒','或腰股腿足疼痛','口不渴','舌淡苔白','脈細欲絕'], prep: '桂枝湯去生薑（防辛散傷陰），加當歸、細辛、通草，重用大棗（二十五枚）。' },
+      { id: 35, name: '陽和湯', cat: '溫裡劑', stars: 4, mnemonic: '熟地鹿角膠肉桂炮薑麻黃白芥子生甘草', herbs: [['熟地黃','君','大補營血、滋腎填精'],['鹿角膠','君','溫補腎陽、益精養血'],['肉桂、炮薑','臣','溫陽散寒、溫通血脈'],['麻黃、白芥子','佐','開腠理、祛皮裡膜外之痰濕'],['生甘草','使','解毒、調和諸藥']], indication: '陰疽（陽虛寒凝痰滯證）', symptoms: ['患處漫腫無頭','皮色不變','痠痛無熱','口中不渴','舌淡苔白','脈沉細'], prep: '重用熟地、鹿角膠溫補精血，配少量麻黃、白芥子通陽化痰（補而不滯）。' },
+
+      // 六、補益劑 (11)
+      { id: 36, name: '四君子湯', cat: '補益劑', stars: 5, mnemonic: '人參白朮茯苓炙甘草', herbs: [['人參','君','大補元氣、健脾養胃'],['白朮','臣','苦溫健脾燥濕'],['茯苓','佐','甘淡滲濕健脾（與白朮相須）'],['炙甘草','使','益氣和中、調和諸藥']], indication: '脾胃氣虛證（補氣基礎方）', symptoms: ['面色萎白','語聲低微','氣短乏力','食少便溏','舌淡苔白','脈虛弱'], prep: '補氣劑總方，衍生出異功散、六君子湯、香砂六君子湯、參苓白朮散。' },
+      { id: 37, name: '參苓白朮散', cat: '補益劑', stars: 5, mnemonic: '四君子＋山藥蓮子薏仁扁豆砂仁桔梗', herbs: [['人參、白朮、茯苓','君','益氣健脾滲濕'],['山藥、蓮子、白扁豆、薏苡仁','臣','助君藥健脾益氣、滲濕止瀉'],['砂仁','佐','醒脾和胃、行氣化滯'],['桔梗','佐使','宣利肺氣、通調水道、載藥上行（培土生金）'],['炙甘草','使','健脾和中、調和諸藥']], indication: '脾虛濕盛證（益氣健脾、滲濕止瀉）', symptoms: ['飲食不化','胸脘痞悶','腸鳴泄瀉','四肢乏力','形體消瘦','舌淡苔白膩'], prep: '體現「培土生金」法（桔梗載藥上行入肺），兼治肺脾氣虛痰嗽。' },
+      { id: 38, name: '補中益氣湯', cat: '補益劑', stars: 5, mnemonic: '耆參朮草歸陳升柴', herbs: [['黃耆','君','大補脾肺之氣、升陽固表'],['人參、白朮、炙甘草','臣','益氣健脾、助黃耆補中'],['當歸','佐','養血和營（氣血雙顧）'],['陳皮','佐','理氣和胃、使補而不滯'],['升麻、柴胡','佐使','升陽舉陷（引清陽之氣上升）']], indication: '脾胃氣虛、中氣下陷、氣虛發熱證', symptoms: ['少氣懶言','體倦肢軟','脫肛、子宮脫垂、久瀉','身熱自汗、渴喜熱飲（甘溫除熱）'], prep: '李東垣「甘溫除熱」與「升陽舉陷」代表方；升麻、柴胡用量極輕（引經升提）。' },
+      { id: 39, name: '玉屏風散', cat: '補益劑', stars: 5, mnemonic: '黃耆白朮防風', herbs: [['黃耆','君','益氣固表止汗'],['白朮','臣','健脾益氣、助黃耆固表'],['防風','佐使','走表祛風邪（黃耆得防風，固表而不留邪）']], indication: '表虛自汗證（益氣固表止汗）', symptoms: ['汗出惡風','面色晄白','易感風邪','舌淡苔薄白','脈浮虛'], prep: '「補中有散、散中有補」，黃耆為防風之2倍。' },
+      { id: 40, name: '生脈散', cat: '補益劑', stars: 5, mnemonic: '人參麥門冬五味子', herbs: [['人參','君','大補元氣、益氣生津'],['麥門冬','臣','養陰清熱、潤肺生津'],['五味子','佐','斂肺止汗、生津止渴（與人參、麥冬一補一潤一斂）']], indication: '溫熱暑熱耗氣傷陰，或久咳肺虛氣陰兩傷', symptoms: ['汗多神疲','體倦氣短','咽乾口渴','乾咳少痰','脈虛數'], prep: '「一補、一潤、一斂」三藥合用，復脈生津。' },
+      { id: 41, name: '四物湯', cat: '補益劑', stars: 5, mnemonic: '熟地黃當歸白芍川芎', herbs: [['熟地黃','君','滋陰養血、補腎填精'],['當歸','臣','補血活血、調經止痛'],['白芍','佐','養血斂陰、柔肝緩急'],['川芎','佐使','活血行氣（血中之氣藥，使補而不滯）']], indication: '營血虛滯證（補血調經基礎方）', symptoms: ['頭暈目眩','心悸失眠','面色無華','月經不調','臍腹虧痛','脈細弦或細澀'], prep: '「補血而不滯血，行血而不破血」；熟地、白芍陰柔靜藥配當歸、川芎辛溫動藥。' },
+      { id: 42, name: '當歸補血湯', cat: '補益劑', stars: 5, mnemonic: '黃耆：當歸 ＝ 5：1', herbs: [['黃耆','君','大補脾肺之氣，以資氣血生化之源（一兩）'],['當歸','臣','養血和營（二錢）']], indication: '血虛陽浮發熱證（補氣生血）', symptoms: ['肌熱面赤','煩渴欲飲','脈洪大而虛，重按無力'], prep: '國考超級重點！黃耆：當歸 ＝ 5：1，體現「有形之血不能速生，無形之氣所當急固」。' },
+      { id: 43, name: '歸脾湯', cat: '補益劑', stars: 5, mnemonic: '四君子＋黃耆當歸龍眼酸棗仁遠志木香（薑棗）', herbs: [['黃耆、人參','君','大補脾肺之氣'],['白朮、炙甘草、生薑、大棗','臣','益氣健脾（四君子架構）'],['當歸、龍眼肉','臣','補血養心'],['茯神、酸棗仁、遠志','佐','寧心安神'],['木香','佐使','理氣醒脾、使補而不滯']], indication: '心脾氣血兩虛證、脾不統血證', symptoms: ['心悸怔忡','健忘失眠','盜汗虛熱','食少體倦','便血、婦女崩漏月經超前'], prep: '心脾同治，氣血雙補，兼具「引血歸脾」止血之功。' },
+      { id: 44, name: '炙甘草湯', cat: '補益劑', stars: 5, mnemonic: '炙甘草人參生地阿膠麥冬麻仁桂枝生薑大棗（清酒）', herbs: [['炙甘草','君','益氣補中、復脈之本（用量四兩最重）'],['生地黃、麥冬、阿膠、麻仁','臣','滋陰養血、充養血脈'],['人參、大棗','佐','益氣補脾、資氣血生化'],['桂枝、生薑、清酒','佐使','溫通血脈、行氣宣陽（防滋陰膩滯）']], indication: '陰血陽氣虛弱，心脈失養證（復脈湯）', symptoms: ['脈結代','心動悸','虛羸少氣','舌光少苔'], prep: '又名「復脈湯」，煎煮時需加「清酒」以溫通血脈。' },
+      { id: 45, name: '六味地黃丸', cat: '補益劑', stars: 5, mnemonic: '熟山山，澤丹苓（8:4:4:3:3:3）', herbs: [['熟地黃','君','滋腎填精、大補真陰（八兩）'],['山茱萸','臣','補養肝腎、並能澀精（四兩）'],['山藥','臣','補益脾陰、亦能固精（四兩）'],['澤瀉','佐','利濕泄濁、防熟地滋膩（三兩）'],['牡丹皮','佐','清泄相火、制山茱萸溫澀（三兩）'],['茯苓','佐','淡滲脾濕、助山藥健運（三兩）']], indication: '腎陰虛證（滋補肝腎）', symptoms: ['腰膝痠軟','頭暈目眩','耳鳴耳聾','盜汗遺精','骨蒸潮熱','手足心熱','舌紅少苔','脈沉細數'], prep: '「三補三瀉」（熟地/山萸/山藥為三補；澤瀉/丹皮/茯苓為三瀉），補力大於瀉力。' },
+      { id: 46, name: '腎氣丸', cat: '補益劑', stars: 5, mnemonic: '六味地黃丸＋桂枝附子', herbs: [['乾地黃（熟地）','君','滋補腎陰（量最重）'],['山茱萸、山藥','臣','補益肝脾、攝精'],['附子、桂枝','佐','溫補腎陽（少火生氣、陰中求陽）'],['澤瀉、茯苓、牡丹皮','佐使','利水滲濕、清相火（三瀉）']], indication: '腎陽不足證（溫補腎陽）', symptoms: ['腰痛腳軟','身半以下常有冷感','少腹拘急','小便不利或小便反多','脈虛弱'], prep: '體現張景岳「善補陽者，必於陰中求陽」配伍原理；附桂用量小，旨在微微生火。' },
+
+      // 七、安神劑 (3)
+      { id: 47, name: '天王補心丹', cat: '安神劑', stars: 5, mnemonic: '三參二冬地味柏，遠志酸棗歸苓桔（硃砂）', herbs: [['生地黃','君','滋陰清熱、養血（用量最重）'],['玄參、天冬、麥冬','臣','滋陰清虛火'],['丹參、當歸','臣','補血活血、養心'],['人參、茯苓','佐','益氣寧心'],['酸棗仁、柏子仁、遠志、五味子','佐','養心安神、斂心氣'],['桔梗、硃砂','使','載藥上行入心、鎮心安神']], indication: '陰虧血少，心腎兩虛證（滋陰養血安神）', symptoms: ['虛煩少寐','心悸神疲','夢遺健忘','大便乾結','口舌生瘡','舌紅少苔','脈細數'], prep: '以「滋陰清熱、養血安神」為主，藥丸外衣用硃砂鎮心。' },
+      { id: 48, name: '酸棗仁湯', cat: '安神劑', stars: 5, mnemonic: '酸棗仁甘草知母茯苓川芎', herbs: [['酸棗仁','君','養血補肝、寧心安神（用量二升最重）'],['茯苓','臣','寧心安神'],['知母','臣','滋陰潤燥、清熱除煩'],['川芎','佐','調肝血、疏肝氣（與酸棗仁一散一收）'],['甘草','使','和中緩急、調和諸藥']], indication: '肝血不足，虛熱內擾證', symptoms: ['虛煩不得眠','心悸盜汗','頭目眩暈','咽乾口燥','脈弦細'], prep: '酸棗仁（酸收）配川芎（辛散），一收一散，養血調肝安神。' },
+      { id: 49, name: '硃砂安神丸', cat: '安神劑', stars: 4, mnemonic: '硃砂黃連生地當歸炙甘草', herbs: [['硃砂','君','重鎮安神、清心火'],['黃連','臣','苦寒清心瀉火'],['生地黃、當歸','佐','滋陰養血（補被心火灼傷之陰血）'],['炙甘草','使','和中、防黃連苦寒傷胃']], indication: '心火亢盛，陰血不足證（鎮心安神）', symptoms: ['失眠多夢','驚悸怔忡','心神不寧','胸中懊憹','舌紅','脈細數'], prep: '清心火與滋陰血並用，治心火亢盛之實火失眠。' },
+
+      // 八、理氣劑 (5)
+      { id: 50, name: '越鞠丸', cat: '理氣劑', stars: 5, mnemonic: '香附川芎蒼朮神麴梔子（解五鬱）', herbs: [['香附','君','行氣解鬱（治氣鬱，為六鬱之首）'],['川芎','臣','活血行氣（治血鬱）'],['蒼朮','臣','燥濕運脾（治濕鬱）'],['梔子','臣','清熱瀉火（治火鬱）'],['神麴','臣','消食導滯（治食鬱）']], indication: '六鬱證（氣、血、痰、火、濕、食鬱）', symptoms: ['胸膈痞悶','脘腹脹痛','曖腐吞酸','噁心嘔吐','飲食不消'], prep: '朱丹溪名方！五藥治五鬱，獨缺「痰鬱」（因氣行濕化則痰自消）。' },
+      { id: 51, name: '半夏厚朴湯', cat: '理氣劑', stars: 5, mnemonic: '半夏厚朴茯苓生薑蘇葉', herbs: [['半夏','君','化痰散結、降逆和胃'],['厚朴','君','下氣除滿、助半夏散結'],['茯苓','臣','滲濕健脾（杜生痰之源）'],['生薑','佐','辛溫散結、和胃止嘔'],['蘇葉','佐','芳香行氣、理肺舒肝']], indication: '梅核氣（痰氣互結證）', symptoms: ['咽中如有物阻','咯吐不出，吞嚥不下','胸脅滿悶','舌苔白潤或白滑','脈弦緩或弦滑'], prep: '辛開苦降、行氣散結、化痰降逆；治「梅核氣」第一方。' },
+      { id: 52, name: '柴胡疏肝散', cat: '理氣劑', stars: 4, mnemonic: '四逆散＋陳皮川芎香附（枳殼易枳實）', herbs: [['柴胡','君','疏肝解鬱'],['香附、川芎','臣','理氣疏肝、活血行氣止痛'],['陳皮、枳殼','佐','理氣行滯、寬中'],['白芍、炙甘草','佐使','養血柔肝、緩急止痛']], indication: '肝氣鬱滯證（疏肝行氣、活血止痛）', symptoms: ['脅肋疼痛','胸悶喜太息','情志抑鬱易怒','脘腹脹滿','脈弦'], prep: '由「四逆散」演化而來（以枳殼易枳實，加陳皮、川芎、香附）。' },
+      { id: 53, name: '蘇子降氣湯', cat: '理氣劑', stars: 5, mnemonic: '蘇子半夏前胡厚朴橘紅當歸肉桂甘草（薑棗蘇葉）', herbs: [['紫蘇子','君','降氣平喘、祛痰止咳'],['半夏、厚朴、前胡、橘紅','臣','降氣化痰、平喘寬胸'],['肉桂','佐','溫補下元、納氣平喘（治下虛）'],['當歸','佐','養血補肝、助肉桂溫補下虛（治咳逆上氣）'],['炙甘草、生薑、大棗、蘇葉','使','和中調藥、散寒宣肺']], indication: '上實下虛之喘咳證（降氣平喘、祛痰止咳）', symptoms: ['痰涎壅盛','喘咳短氣','胸膈滿悶','呼多吸少','腰疼腳弱'], prep: '「上實下虛」喘咳代表方：上實（痰涎壅盛）用蘇子/半夏降氣化痰；下虛（腎陽不足）用肉桂/當歸溫腎納氣。' },
+      { id: 54, name: '定喘湯', cat: '理氣劑', stars: 4, mnemonic: '白果麻黃款冬半夏桑白皮蘇子杏仁黃芩甘草', herbs: [['麻黃','君','宣肺平喘、散表寒'],['白果','君','斂肺定喘、化痰濁（與麻黃一散一收）'],['蘇子、杏仁、半夏、款冬花','臣','降氣平喘、止咳化痰'],['桑白皮、黃芩','佐','清泄肺熱'],['甘草','使','調和諸藥']], indication: '風寒外束，痰熱內蘊之哮喘證', symptoms: ['哮喘咳嗽','痰多氣急','痰稠色黃','微惡風寒','舌苔黃膩','脈滑數'], prep: '麻黃（宣肺散邪）配白果（斂肺定喘），一散一收為本方核心配伍。' },
+
+      // 九、理血劑 (7)
+      { id: 55, name: '桃核承氣湯', cat: '理血劑', stars: 4, mnemonic: '調胃承氣＋桃仁桂枝', herbs: [['桃仁','君','破血下瘀'],['大黃','君','蕩滌瘀熱（與桃仁瘀熱並下）'],['桂枝','臣','通行血脈、助桃仁破瘀（防寒涼凝血）'],['芒硝','佐','軟堅散結、助大黃瀉熱'],['炙甘草','使','緩急和中、調和諸藥']], indication: '下焦蓄血證（破血下瘀）', symptoms: ['少腹急結','小便自利','譫語煩渴','至夜發熱','如狂','脈沉實或澀'], prep: '「小便自利」是鑑別「蓄血證」與「蓄水證（小便不利）」的鐵證！' },
+      { id: 56, name: '血府逐瘀湯', cat: '理血劑', stars: 5, mnemonic: '桃紅四物＋四逆散＋桔梗牛膝', herbs: [['桃仁、紅花','君','破血行瘀、潤燥滑腸'],['赤芍、川芎、牛膝','臣','活血祛瘀、牛膝引瘀血下行'],['生地、當歸','佐','養血益陰、清熱（瘀去而不傷陰）'],['柴胡、枳殼、桔梗','佐','疏肝理氣、開胸行氣（桔梗載藥上行胸府）'],['甘草','使','調和諸藥']], indication: '胸中血瘀證（活血化瘀、行氣止痛）', symptoms: ['胸痛、頭痛日久不愈','痛如針刺而有定處','內熱瞀悶','心悸失眠','急躁易怒','舌暗紅有瘀斑','脈澀'], prep: '王清任名方！桔梗與枳殼一升一降，開胸行氣，引藥入胸中血府。' },
+      { id: 57, name: '補陽還五湯', cat: '理血劑', stars: 5, mnemonic: '生黃耆（四兩）＋當歸尾赤芍地龍川芎桃仁紅花', herbs: [['生黃耆','君','大補脾胃之元氣，使氣旺以促血行（重用四兩）'],['當歸尾','臣','活血通絡而不傷血'],['赤芍、川芎、桃仁、紅花','佐','活血化瘀、消散瘀滯'],['地龍','佐使','通經活絡（走竄力強）']], indication: '中風之氣虛血瘀證（補氣、活血、通絡）', symptoms: ['半身不遂','口眼歪斜','語言蹇澀','口角流涎','小便頻數或遺尿','舌暗淡','脈緩無力'], prep: '生黃耆用量極大（四兩），與活血藥比例懸殊，體現「氣行則血行」。' },
+      { id: 58, name: '溫經湯', cat: '理血劑', stars: 5, mnemonic: '吳茱萸桂枝當歸川芎芍藥阿膠麥冬丹皮人參甘草半夏生薑', herbs: [['吳茱萸、桂枝','君','溫經散寒、通利血脈'],['當歸、川芎、芍藥','臣','養血活血、調經止痛'],['阿膠、麥冬','佐','養陰潤燥、清虛熱（兼顧衝任虛熱）'],['牡丹皮','佐','活血散瘀、並清瘀熱'],['人參、甘草、半夏、生薑','佐使','益氣健脾、和胃降逆（助氣血生化）']], indication: '衝任虛寒，瘀血阻滯證（溫經散寒、養血祛瘀）', symptoms: ['漏下不止或月經不調','傍晚發熱','手心煩熱','唇口乾燥','少腹裡急','腹滿'], prep: '溫清並用、補瀉兼施（吳茱萸/桂枝溫經寒，阿膠/麥冬/丹皮清虛熱）。' },
+      { id: 59, name: '生化湯', cat: '理血劑', stars: 5, mnemonic: '全當歸川芎桃仁炮薑炙甘草（黃酒童便）', herbs: [['全當歸','君','補血活血、化瘀生新（重用八錢）'],['川芎','臣','活血行氣'],['桃仁','臣','破血化瘀'],['炮薑','佐','溫經止痛、溫血散寒'],['炙甘草','使','緩急止痛、調和諸藥（煎加黃酒）']], indication: '產後血虛寒凝，瘀血阻滯證', symptoms: ['產後惡露不行','小腹冷痛','舌淡紫','脈細弦或沉遲'], prep: '「化瘀生新」代表方，產後常用（全當歸用量最重，配炮薑溫通血脈）。' },
+      { id: 60, name: '十灰散', cat: '理血劑', stars: 4, mnemonic: '大小薊荷葉側柏茅根茜草山梔大黃牡丹皮棕櫚皮', herbs: [['大薊、小薊、荷葉、側柏葉、白茅根、茜草','君臣','涼血止血（炒炭存性）'],['山梔子、大黃','佐','清熱瀉火、導熱下行（防血熱上逆）'],['牡丹皮','佐','涼血散瘀（止血不留瘀）'],['棕櫚皮','佐','收澀止血']], indication: '血熱妄行之上部出血證（涼血止血）', symptoms: ['嘔血、吐血、咯血、嗽血','血色鮮紅','來勢急暴','舌紅','脈數'], prep: '十味藥皆「燒灰存性」（炒炭），用藕汁或蘿蔔汁磨京墨調服。' },
+      { id: 61, name: '槐花散', cat: '理血劑', stars: 4, mnemonic: '槐花側柏葉荊芥穗枳殼', herbs: [['槐花','君','清腸涼血止血（專清大腸濕熱）'],['側柏葉','臣','涼血止血、助槐花清熱'],['荊芥穗','佐','疏風理血（炒炭入血分，疏風止血）'],['枳殼','佐使','寬腸理氣（防寒涼遏滯氣機）']], indication: '風熱濕毒壅遏腸道之便血證', symptoms: ['腸風臟毒下血','便前出血或便後出血','血色鮮紅','舌紅苔黃','脈數'], prep: '治腸風下血名方，清腸涼血配疏風理氣。' },
+
+      // 十、治風劑 (5)
+      { id: 62, name: '川芎茶調散', cat: '治風劑', stars: 5, mnemonic: '川芎荊芥薄荷羌活白芷細辛防風甘草（清茶調服）', herbs: [['川芎','君','善治少陽、厥陰頭痛（諸經頭痛要藥）'],['薄荷、荊芥','臣','疏風散邪、清利頭目（用量最重）'],['羌活、白芷','臣','分治太陽（後腦）、陽明（前額眉稜）頭痛'],['細辛、防風','佐','散少陰頭痛、助諸藥祛風止痛'],['甘草','使','調和諸藥（清茶調服以清上降火）']], indication: '外感風邪頭痛證（疏風止痛）', symptoms: ['偏正頭痛','或巔頂作痛','惡寒發熱','目眩鼻塞','舌苔薄白','脈浮'], prep: '服法考點：食後「清茶」調服，借茶葉苦寒清上，防辛溫風藥過於升散。' },
+      { id: 63, name: '消風散', cat: '治風劑', stars: 5, mnemonic: '荊防牛蟬蒼苦木，石膏知母歸地胡麻甘草', herbs: [['荊芥、防風、牛蒡子、蟬蛻','君','疏風透邪、止癢'],['蒼朮、苦參、木通','臣','祛濕清熱（蒼朮燥濕、苦參清熱燥濕、木通利濕）'],['石膏、知母','臣','清熱瀉火（清陽明裡熱）'],['當歸、生地、胡麻仁','佐','養血滋陰潤燥（治風先治血，血行風自滅）'],['甘草','使','清熱解毒、調和諸藥']], indication: '風濕浸淫血脈之風疹、濕疹證', symptoms: ['皮膚瘙癢','疹出色紅','或遍身雲片斑點','抓破後滲出津水','苔白或黃','脈浮數'], prep: '疏風、祛濕、清熱、養血四法並用，治濕疹、蕁麻疹名方。' },
+      { id: 64, name: '羚角鉤藤湯', cat: '治風劑', stars: 4, mnemonic: '羚羊角鉤藤桑葉菊花生地白芍川貝竹茹茯神甘草', herbs: [['羚羊角、鉤藤','君','涼肝熄風、清熱解痙'],['桑葉、菊花','臣','疏風清熱、平肝熄風（增效）'],['生地黃、白芍','佐','滋陰養血、柔肝舒筋'],['川貝母、竹茹','佐','清熱化痰（防熱極痰阻）'],['茯神、生甘草','佐使','寧心安神、調和諸藥（合白芍酸甘化陰）']], indication: '熱盛動風證（涼肝熄風、增液舒筋）', symptoms: ['高熱不退','煩悶躁擾','手足抽搐','發為痙厥','甚則神昏','舌絳而乾','脈弦數'], prep: '針對「熱極生風」，重在清熱涼肝與滋陰舒筋（防陰液耗竭）。' },
+      { id: 65, name: '鎮肝熄風湯', cat: '治風劑', stars: 5, mnemonic: '懷牛膝代赭石龍骨牡蠣龜板白芍玄參天冬川楝子麥芽茵陳甘草', herbs: [['懷牛膝','君','引血下行、補益肝腎（重用一兩）'],['代赭石、龍骨、牡蠣','臣','重鎮潛陽、降逆平肝'],['龜板、白芍、玄參、天冬','臣','滋陰潛陽、壯水涵木'],['茵陳、川楝子、生麥芽','佐','清泄肝陽、疏肝理氣（順肝性條達，防重鎮遏鬱）'],['甘草','使','調和諸藥']], indication: '類中風（肝腎陰虧、肝陽化風上逆證）', symptoms: ['頭目眩暈','目脹耳鳴','腦部熱痛','面色如醉','心中煩熱','或肢體漸覺不利','脈弦長有力'], prep: '張錫純名方！妙在重鎮潛陽藥中配伍「茵陳、川楝子、生麥芽」順應肝木條達之性。' },
+      { id: 66, name: '天麻鉤藤飲', cat: '治風劑', stars: 5, mnemonic: '天麻鉤藤石決明栀子黃芩牛膝杜仲桑寄生夜交藤朱茯神', herbs: [['天麻、鉤藤','君','平肝熄風'],['石決明','臣','平肝潛陽、清肝明目'],['梔子、黃芩','臣','清熱瀉火、平肝火'],['牛膝','佐','引血下行、補肝腎'],['杜仲、桑寄生','佐','補益肝腎（治本）'],['夜交藤、朱茯神','佐','寧心安神']], indication: '肝陽偏亢，肝風上擾證（高血壓眩暈常用）', symptoms: ['頭痛眩暈','失眠多夢','或口苦面紅','舌紅苔黃','脈弦或數'], prep: '平肝熄風、清熱活血、補益肝腎三法兼備，無重鎮金石藥之弊。' },
+
+      // 十一、治燥劑 (4)
+      { id: 67, name: '杏蘇散', cat: '治燥劑', stars: 4, mnemonic: '二陳湯＋蘇葉杏仁前胡桔梗枳殼生薑大棗', herbs: [['蘇葉、杏仁','君','輕宣涼燥、宣肺止咳'],['前胡、桔梗、枳殼','臣','宣降肺氣、寬胸利氣'],['半夏、陳皮、茯苓','佐','燥濕化痰、理氣健脾（二陳架構）'],['生薑、大棗、甘草','佐使','調和營衛與諸藥']], indication: '外感涼燥證（輕宣涼燥、理肺化痰）', symptoms: ['頭微痛','惡寒無汗','咳嗽痰稀','鼻塞咽乾','苔白','脈弦'], prep: '治「涼燥」代表方，實為二陳湯加蘇葉、杏仁、前胡、桔梗、枳殼、薑棗。' },
+      { id: 68, name: '桑杏湯', cat: '治燥劑', stars: 4, mnemonic: '桑葉杏仁沙參象貝香豉梔皮梨皮', herbs: [['桑葉','君','輕宣燥熱、透邪外出'],['杏仁','君','宣利肺氣、潤燥止咳'],['豆豉','臣','辛涼透表、助桑葉宣散'],['沙參、梨皮','佐','生津潤肺止渴'],['象貝母、梔子皮','佐','清肺化痰、清泄上焦燥熱']], indication: '外感溫燥證（輕宣溫燥、涼潤肺金）', symptoms: ['頭痛身熱不甚','口渴','咽乾鼻燥','乾咳無痰或痰少而黏','舌紅苔薄白而乾','脈浮數而右脈大'], prep: '治「溫燥初起」代表方（輕宣涼潤），與桑菊飲相比更重養陰潤燥。' },
+      { id: 69, name: '清燥救肺湯', cat: '治燥劑', stars: 5, mnemonic: '桑葉石膏人參甘草胡麻仁阿膠麥冬杏仁枇杷葉', herbs: [['桑葉','君','清透肺中燥熱之邪（重用三錢）'],['石膏','臣','清泄肺胃燥熱（辛甘大寒）'],['麥冬、阿膠、胡麻仁','臣','養陰潤肺、滋液濡燥'],['人參、甘草','佐','益氣健脾、培土生金（助氣化生津）'],['杏仁、枇杷葉','佐使','苦降肺氣、化痰止咳']], indication: '溫燥傷肺，氣陰兩傷重證（清燥潤肺、益氣養陰）', symptoms: ['頭痛身熱','乾咳無痰','氣逆而喘','咽喉乾燥','鼻燥','心煩口渴','舌乾無苔','脈虛大而數'], prep: '清宣、潤燥、益氣三法並用，治溫燥傷肺重證。' },
+      { id: 70, name: '百合固金湯', cat: '治燥劑', stars: 5, mnemonic: '百合生地熟地麥冬玄參貝母桔梗甘草當歸白芍', herbs: [['百合','君','潤肺止咳、清心安神'],['生地黃、熟地黃','臣','滋腎水、涼血（金水相生）'],['麥冬、玄參','佐','滋陰清熱、助百合潤肺'],['當歸、白芍','佐','養血和營、平抑肝火（防木火刑金）'],['貝母、桔梗','佐','清熱化痰、宣肺利咽'],['生甘草','使','調和諸藥、合桔梗利咽']], indication: '肺腎陰虧，虛火上炎證（滋養肺腎、止咳化痰）', symptoms: ['咳嗽氣喘','痰中帶血','咽喉燥痛','頭暈目眩','午後潮熱','舌紅少苔','脈細數'], prep: '體現「金水相生（肺腎同治）」代表方。' },
+
+      // 十二、祛濕劑 (6)
+      { id: 71, name: '平胃散', cat: '祛濕劑', stars: 5, mnemonic: '蒼朮厚朴陳皮炙甘草（生薑大棗）', herbs: [['蒼朮','君','苦溫燥濕、健脾運脾（用量最重）'],['厚朴','臣','行氣化濕、消脹除滿'],['陳皮','佐','理氣和胃、燥濕化痰'],['炙甘草、生薑、大棗','使','益氣和中、調和諸藥']], indication: '濕滯脾胃證（燥濕運脾、行氣和胃）', symptoms: ['脘腹脹滿','不思飲食','口淡無味','噁心嘔吐','曖氣吞酸','肢體沉重','怠惰嗜臥','舌苔白膩而厚','脈緩'], prep: '燥濕運脾基礎方；合五苓散名「胃苓湯」；合小柴胡湯名「柴平湯」。' },
+      { id: 72, name: '藿香正氣散', cat: '祛濕劑', stars: 5, mnemonic: '藿香蘇芷大腹皮，苓朮陳半朴桔草', herbs: [['藿香','君','外散風寒、內化濕濁、辟穢和中'],['紫蘇、白芷','臣','助藿香發散風寒、兼化濕濁'],['半夏麴、陳皮','臣','燥濕化痰、和胃降逆止嘔'],['白朮、茯苓','佐','健脾滲濕止瀉'],['厚朴、大腹皮','佐','行氣化濕、寬中除滿'],['桔梗、炙甘草','使','宣肺利膈、調和諸藥']], indication: '外感風寒，內傷濕滯證（解表化濕、理氣和中）', symptoms: ['惡寒發熱','頭痛','胸膈滿悶','脘腹疼痛','噁心嘔吐','腸鳴泄瀉','舌苔白膩','脈浮或濡緩'], prep: '夏月感寒傷濕、水土不服、急性腸胃炎（上吐下瀉）首選方。' },
+      { id: 73, name: '茵陳蒿湯', cat: '祛濕劑', stars: 5, mnemonic: '茵陳蒿梔子大黃', herbs: [['茵陳蒿','君','清熱利濕、退黃專藥（重用六兩）'],['梔子','臣','清泄三焦濕熱、導濕熱從小便出'],['大黃','佐','瀉熱逐瘀、通利大便、導瘀熱從大便下']], indication: '濕熱黃疸（陽黃）證（清熱、利濕、退黃）', symptoms: ['一身面目俱黃','黃色鮮明如橘子色','發熱','無汗或但頭汗出','口渴欲飲','小便短赤','腹微滿','舌苔黃膩','脈沉數'], prep: '治「陽黃」第一方，茵陳先煮，令水減半，再納梔子、大黃同煎。' },
+      { id: 74, name: '八正散', cat: '祛濕劑', stars: 5, mnemonic: '車前瞿麥萹蓄滑石山梔子炙甘草木通大黃（燈心草）', herbs: [['木通、滑石、車前子、瞿麥、萹蓄','君臣','清熱利濕、通淋止痛'],['山梔子','佐','清泄三焦濕熱'],['大黃','佐','瀉熱降火、通便（導熱下行）'],['甘草梢、燈心草','使','清心降火、緩急止痛（直達莖中）']], indication: '濕熱下注之熱淋、血淋證（清熱瀉火、利水通淋）', symptoms: ['尿頻尿急','溺時澀痛','淋瀝不暢','甚則癃閉不通','小腹急滿','口燥咽乾','舌苔黃膩','脈滑數'], prep: '清熱利水通淋代表方，配大黃「通腑以瀉熱」，甘草梢專止尿道疼痛。' },
+      { id: 75, name: '五苓散', cat: '祛濕劑', stars: 5, mnemonic: '豬苓茯苓澤瀉白朮桂枝', herbs: [['澤瀉','君','甘淡滲濕、直達腎與膀胱（用量最重）'],['豬苓、茯苓','臣','淡滲利濕、增效'],['白朮','佐','健脾燥濕、運化水濕'],['桂枝','佐使','外解太陽表邪、內助膀胱氣化行水']], indication: '膀胱氣化不利之蓄水證（利水滲濕、溫陽化氣）', symptoms: ['小便不利','頭痛微熱','煩渴欲飲，水入即吐（水逆證）','或水腫泄瀉','舌苔白','脈浮或浮數'], prep: '去桂枝即為「四苓散」；以肉桂易桂枝並加人參、滑石、甘草名「春澤湯」。' },
+      { id: 76, name: '獨活寄生湯', cat: '祛濕劑', stars: 5, mnemonic: '獨活桑寄生秦艽防風細辛，八珍去白朮加杜仲牛膝肉桂', herbs: [['獨活','君','祛下焦與筋骨間風寒濕邪'],['細辛、防風、秦艽、肉桂','臣','祛風散寒除濕、溫通血脈止痛'],['桑寄生、杜仲、牛膝','佐','補益肝腎、強壯筋骨'],['當歸、川芎、熟地、白芍','佐','養血和血（四物湯）'],['人參、茯苓、甘草','佐使','益氣健脾、調和諸藥']], indication: '痺證日久，肝腎兩虛，氣血不足證', symptoms: ['腰膝疼痛','肢節屈伸不利','或麻木不仁','畏寒喜溫','心悸氣短','舌淡苔白','脈細弱'], prep: '扶正與祛邪兼顧，補肝腎、益氣血、祛風濕（去白朮防燥）。' },
+
+      // 十三、祛痰劑 (4)
+      { id: 77, name: '二陳湯', cat: '祛痰劑', stars: 5, mnemonic: '半夏陳皮茯苓炙甘草（生薑烏梅）', herbs: [['半夏','君','燥濕化痰、降逆和胃'],['陳皮','臣','理氣行滯、燥濕化痰（治痰先理氣）'],['茯苓','佐','健脾滲濕（杜生痰之源）'],['炙甘草、生薑、烏梅','佐使','和胃制半夏毒、收斂肺氣（一散一收）']], indication: '濕痰證（燥濕化痰、理氣和胃）', symptoms: ['咳嗽痰多','色白易咯','噁心嘔吐','胸膈痞悶','肢體困重','舌苔白滑或膩','脈滑'], prep: '一切祛痰劑之總方！半夏、陳皮以陳久者良，故名「二陳」。' },
+      { id: 78, name: '溫膽湯', cat: '祛痰劑', stars: 5, mnemonic: '二陳湯＋竹茹枳實（生薑大棗）', herbs: [['半夏','君','燥濕化痰、和胃降逆'],['竹茹','臣','清熱化痰、除煩止嘔（微寒）'],['枳實','臣','行氣消痰、使痰隨氣下'],['陳皮、茯苓','佐','理氣化痰、健脾滲濕'],['炙甘草、生薑、大棗','佐使','益氣和胃、調和諸藥']], indication: '膽鬱痰擾證（理氣化痰、和胃利膽）', symptoms: ['膽怯易驚','頭眩心悸','心煩不眠','夜多異夢','嘔惡呃逆','口苦','苔白膩','脈弦滑'], prep: '雖名「溫膽」，實為「清膽和胃、理氣化痰」之微涼之劑（因竹茹微寒）。' },
+      { id: 79, name: '貝母瓜蔞散', cat: '祛痰劑', stars: 4, mnemonic: '貝母瓜蔞花粉茯苓橘紅桔梗', herbs: [['貝母','君','清熱潤肺、化痰止咳'],['瓜蔞','臣','清熱潤燥、理氣滌痰'],['天花粉','佐','清熱生津、潤肺化痰'],['茯苓','佐','健脾滲濕'],['橘紅、桔梗','佐使','理氣化痰、宣利肺氣']], indication: '燥痰咳嗽證（潤肺清熱、理氣化痰）', symptoms: ['咳嗽嗆急','咯痰不爽','痰少而黏','咽喉乾燥','舌紅而乾'], prep: '治「燥痰」代表方，潤肺化痰而不滋膩。' },
+      { id: 80, name: '半夏白朮天麻湯', cat: '祛痰劑', stars: 5, mnemonic: '半夏白朮天麻茯苓橘紅甘草（生薑大棗）', herbs: [['半夏','君','燥濕化痰、降逆止嘔'],['天麻','君','平肝熄風、止頭眩（治風痰眩暈要藥）'],['白朮、茯苓','臣','健脾燥濕（治生痰之本）'],['橘紅','佐','理氣化痰'],['甘草、生薑、大棗','佐使','調和諸藥與脾胃']], indication: '風痰上擾證（化痰熄風、健脾祛濕）', symptoms: ['眩暈頭痛','胸膈痞悶','噁心嘔吐','舌苔白膩','脈弦滑'], prep: '「無痰不作眩，無風不作眩」，為治風痰眩暈頭痛第一方。' },
+
+      // 十四、消導與收澀劑 (4)
+      { id: 81, name: '保和丸', cat: '消導與收澀劑', stars: 5, mnemonic: '山楂神麴萊菔子半夏陳皮茯苓連翹', herbs: [['山楂','君','消一切飲食積滯，尤善消肉食油膩之積（重用六兩）'],['神麴','臣','消食健脾，善化酒食陳腐之積'],['萊菔子','臣','下氣消食，善消穀麵痰氣之積'],['半夏、陳皮','佐','行氣化滯、和胃止嘔'],['茯苓','佐','健脾滲濕'],['連翹','佐','散結清熱（防食積化熱）']], indication: '食積停滯證（消食和胃）', symptoms: ['脘腹痞滿脹痛','噯腐吞酸','惡食嘔逆','或大便泄瀉','舌苔厚膩','脈滑'], prep: '消食導滯基礎方；配連翹散結清熱為重要考點。' },
+      { id: 82, name: '枳實導滯丸', cat: '消導與收澀劑', stars: 4, mnemonic: '大黃枳實神麴茯苓黃芩黃連白朮澤瀉', herbs: [['大黃','君','攻積瀉熱、蕩滌腸胃實滯'],['枳實','臣','行氣消痞、助大黃推蕩積滯'],['神麴','臣','消食化滯'],['黃芩、黃連','佐','清熱燥濕、厚腸止痢'],['茯苓、澤瀉','佐','滲濕利水、實大便'],['白朮','佐','健脾燥濕（使攻下不傷脾胃）']], indication: '濕熱食積內阻腸胃證（消導化積、清熱利濕）', symptoms: ['脘腹脹痛','下痢泄瀉','或大便秘結','小便短赤','舌苔黃膩','脈沉有力'], prep: '體現「通因通用」治法（用大黃攻下治濕熱積滯之泄瀉）。' },
+      { id: 83, name: '牡蠣散', cat: '消導與收澀劑', stars: 4, mnemonic: '煆牡蠣黃耆麻黃根浮小麥', herbs: [['煆牡蠣','君','鹹寒斂陰、潛陽固澀止汗'],['黃耆','臣','益氣實衛、固表止汗'],['麻黃根','佐','專功止汗（與麻黃發汗相反）'],['浮小麥','佐使','甘涼入心、養心除煩、退虛熱止汗']], indication: '諸虛不足，衛外不固之自汗、盜汗證', symptoms: ['常自汗出，夜臥尤甚（盜汗）','心悸驚惕','短氣煩倦','舌淡紅','脈細弱'], prep: '益氣固表與斂陰止汗並用，麻黃根專止汗。' },
+      { id: 84, name: '真人養臟湯', cat: '消導與收澀劑', stars: 4, mnemonic: '罌粟殼訶子肉豆蔻人參白朮炙甘草當歸白芍木香肉桂', herbs: [['罌粟殼','君','澀腸止瀉（重用，治標）'],['訶子、肉豆蔻','臣','溫中澀腸止瀉'],['人參、白朮、炙甘草','佐','益氣健脾（治本）'],['當歸、白芍','佐','養血和營、緩急止痛'],['木香、肉桂','佐使','調氣行滯（防澀滯）、溫補脾腎']], indication: '脾腎虛寒之久瀉久痢證（澀腸固脫、溫補脾腎）', symptoms: ['瀉痢無度','滑脫不禁','甚至脫肛墜下','臍腹疼痛','喜溫喜按','倦怠食少','舌淡苔白','脈遲細'], prep: '重用罌粟殼澀腸固脫，配木香行氣、肉桂溫腎，標本兼顧。' }
+    ];
+
+    /**
+     * 4. 母方衍生樹狀圖資料（完整 9 大核心母方家族）
+     */
+    const FAMILY_TREES = [
+      {
+        root: '四君子湯',
+        rootDesc: '人參・白朮・茯苓・炙甘草（補氣基礎）',
+        branches: [
+          { diff: '＋ 陳皮', target: '異功散', note: '益氣健脾、行氣化滯' },
+          { diff: '＋ 陳皮、半夏', target: '六君子湯', note: '益氣健脾、燥濕化痰' },
+          { diff: '＋ 黃耆、當歸、陳皮、升麻、柴胡（去茯苓）', target: '補中益氣湯', note: '補中益氣、升陽舉陷' },
+          { diff: '＋ 四物湯', target: '八珍湯', note: '氣血雙補（再加黃耆肉桂＝十全大補湯）' },
+          { diff: '＋ 山藥、蓮子、薏仁、扁豆、砂仁、桔梗', target: '參苓白朮散', note: '健脾滲濕止瀉、培土生金' }
+        ]
+      },
+      {
+        root: '四物湯',
+        rootDesc: '熟地黃・當歸・白芍・川芎（補血調經基礎）',
+        branches: [
+          { diff: '＋ 桃仁、紅花', target: '桃紅四物湯', note: '活血化瘀調經（治血瘀經痛、月經不調）' },
+          { diff: '＋ 艾葉、阿膠、甘草', target: '膠艾湯', note: '養血止血、調經安胎（治婦科衝任虛損漏下）' },
+          { diff: '＋ 桃仁、紅花、牛膝、桔梗、柴胡、枳殼、甘草（生地易熟地）', target: '血府逐瘀湯', note: '活血化瘀、行氣止痛（治胸中血瘀）' },
+          { diff: '＋ 四君子湯', target: '八珍湯', note: '氣血雙補基礎方' }
+        ]
+      },
+      {
+        root: '桂枝湯',
+        rootDesc: '桂枝・芍藥・炙甘草・生薑・大棗（調和營衛）',
+        branches: [
+          { diff: '倍用芍藥 ＋ 飴糖', target: '小建中湯', note: '溫中補虛、和裡緩急（飴糖為君）' },
+          { diff: '去生薑 ＋ 當歸、細辛、通草', target: '當歸四逆湯', note: '溫經散寒、養血通脈（治血虛寒厥）' },
+          { diff: '＋ 葛根', target: '桂枝加葛根湯', note: '解肌發表、升津舒經（治項背強几几）' },
+          { diff: '去芍藥 ＋ 麻黃、杏仁（改配伍）', target: '麻黃湯', note: '轉為辛溫發汗表實重劑' }
+        ]
+      },
+      {
+        root: '麻黃湯',
+        rootDesc: '麻黃・桂枝・杏仁・炙甘草（辛溫發汗表實）',
+        branches: [
+          { diff: '去桂枝 ＋ 石膏', target: '麻杏甘石湯', note: '辛涼宣泄、清肺平喘（治邪熱壅肺喘咳）' },
+          { diff: '＋ 桂枝倍用、石膏、生薑、大棗', target: '大青龍湯', note: '發汗解表、兼清裡熱（治外寒裡熱煩躁）' },
+          { diff: '＋ 白朮', target: '麻黃加術湯', note: '發汗解表、散寒祛濕（治寒濕在表身疼）' },
+          { diff: '去桂枝、杏仁 ＋ 生薑、白朮、大棗', target: '越婢湯', note: '宣肺泄熱、利水消腫（治風水惡風一身悉腫）' }
+        ]
+      },
+      {
+        root: '小柴胡湯',
+        rootDesc: '柴胡・黃芩・人參・半夏・炙甘草・生薑・大棗（和解少陽）',
+        branches: [
+          { diff: '去人參、甘草 ＋ 大黃、枳實、芍藥', target: '大柴胡湯', note: '和解少陽、內瀉熱結（少陽陽明合病）' },
+          { diff: '去人參、大棗、生薑 ＋ 栝蔞根、牡蠣', target: '柴胡桂枝乾薑湯', note: '和解少陽、溫化水飲（治少陽病兼水飲內結）' },
+          { diff: '合桂枝湯各半', target: '柴胡桂枝湯', note: '和解少陽、兼解太陽表邪（太陽少陽並病）' }
+        ]
+      },
+      {
+        root: '小承氣湯 / 調胃承氣湯',
+        rootDesc: '大黃・厚朴・枳實 / 大黃・芒硝・炙甘草（瀉下基礎）',
+        branches: [
+          { diff: '小承氣 ＋ 芒硝', target: '大承氣湯', note: '峻下熱結（痞、滿、燥、實四症俱全）' },
+          { diff: '小承氣 ＋ 火麻仁、芍藥、杏仁、白蜜', target: '麻子仁丸', note: '潤腸泄熱、行氣通便（治脾約證便秘）' },
+          { diff: '調胃承氣 ＋ 桃仁、桂枝', target: '桃核承氣湯', note: '破血下瘀（治下焦蓄血證、小便自利）' },
+          { diff: '調胃承氣 ＋ 連翹、黃芩、梔子、薄荷、竹葉', target: '涼膈散', note: '瀉火通便、清上泄下（以瀉代清）' }
+        ]
+      },
+      {
+        root: '理中丸 / 四逆湯',
+        rootDesc: '人參・乾薑・白朮・炙甘草 / 生附子・乾薑・炙甘草（溫裡基礎）',
+        branches: [
+          { diff: '理中丸 ＋ 附子', target: '附子理中丸', note: '溫中健脾、兼補腎陽（脾腎陽虛寒甚）' },
+          { diff: '理中丸 ＋ 桂枝', target: '桂枝人參湯', note: '溫中解表（治太陰裡虛寒兼表邪不解）' },
+          { diff: '四逆湯 ＋ 人參、大黃', target: '溫脾湯', note: '攻下冷積、溫補脾陽（治陽虛寒積便秘）' },
+          { diff: '四逆湯 ＋ 蔥白', target: '白通湯', note: '破陰回陽、宣通上下（治少陰病陰盛格陽）' }
+        ]
+      },
+      {
+        root: '六味地黃丸',
+        rootDesc: '熟地・山茱萸・山藥・澤瀉・丹皮・茯苓（三補三瀉）',
+        branches: [
+          { diff: '＋ 桂枝、附子', target: '腎氣丸', note: '溫補腎陽（陰中求陽、微微生火）' },
+          { diff: '＋ 知母、黃柏', target: '知柏地黃丸', note: '滋陰降火（治陰虛火旺、骨蒸潮熱）' },
+          { diff: '＋ 枸杞、菊花', target: '杞菊地黃丸', note: '滋腎養肝（治兩目昏花、乾澀迎風流淚）' },
+          { diff: '＋ 麥門冬、五味子', target: '麥味地黃丸', note: '斂肺滋腎（治肺腎陰虛喘咳）' }
+        ]
+      },
+      {
+        root: '二陳湯',
+        rootDesc: '半夏・陳皮・茯苓・炙甘草（燥濕化痰基礎）',
+        branches: [
+          { diff: '＋ 竹茹、枳實', target: '溫膽湯', note: '理氣化痰、和胃利膽（治膽鬱痰擾失眠）' },
+          { diff: '＋ 白朮、天麻', target: '半夏白朮天麻湯', note: '化痰熄風、健脾祛濕（治風痰眩暈）' },
+          { diff: '＋ 蘇葉、杏仁、前胡、桔梗、枳殼', target: '杏蘇散', note: '輕宣涼燥、理肺化痰' },
+          { diff: '＋ 藿香、紫蘇、白芷、厚朴、大腹皮、白朮、桔梗', target: '藿香正氣散', note: '外感風寒、內傷濕滯（上吐下瀉）' }
+        ]
+      }
+    ];
+
+    /**
+     * 4. 易混淆方劑 PK 擂台資料
+     */
+    const PK_SETS = [
+      {
+        id: 'chengqi',
+        title: '三承氣湯大對決',
+        items: [
+          { name: '大承氣湯', herbs: '大黃、芒硝、厚朴、枳實', king: '大黃', diff: '四藥全有，峻下熱結', key: '「痞、滿、燥、實」四症俱全' },
+          { name: '小承氣湯', herbs: '大黃、厚朴、枳實（去芒硝）', king: '大黃', diff: '輕下熱結，無軟堅之芒硝', key: '重在「痞、滿」，燥實較輕' },
+          { name: '調胃承氣湯', herbs: '大黃、芒硝、炙甘草', king: '大黃', diff: '緩下熱結，去行氣藥加甘草', key: '重在「燥、實」，無明顯痞滿' }
+        ]
+      },
+      {
+        id: 'sini',
+        title: '三大「四逆」陷阱',
+        items: [
+          { name: '四逆湯', herbs: '生附子、乾薑、炙甘草', king: '生附子', diff: '溫裡劑：回陽救逆', key: '心腎陽衰寒厥（惡寒踡臥、脈微欲絕）' },
+          { name: '四逆散', herbs: '柴胡、白芍、枳實、炙甘草', king: '柴胡', diff: '和解劑：疏肝理脾、透邪解鬱', key: '陽鬱厥逆（手足不溫，但身不惡寒反煩渴）' },
+          { name: '當歸四逆湯', herbs: '當歸、桂枝、芍藥、細辛、通草、大棗、炙甘草', king: '當歸、桂枝', diff: '溫裡劑：溫經散寒、養血通脈', key: '血虛寒厥（手足厥寒、脈細欲絕、口不渴）' }
+        ]
+      },
+      {
+        id: 'asthma',
+        title: '小青龍 vs 麻杏甘石',
+        items: [
+          { name: '小青龍湯', herbs: '麻黃、桂枝、乾薑、細辛、五味子、半夏、白芍、甘草', king: '麻黃、桂枝', diff: '辛溫解表＋溫肺化飲', key: '外寒內飲（無汗、喘咳、痰多清稀、不渴）' },
+          { name: '麻杏甘石湯', herbs: '麻黃、石膏、杏仁、炙甘草', king: '麻黃、石膏', diff: '辛涼宣泄＋清肺平喘', key: '邪熱壅肺（身熱、喘急鼻煽、口渴、有汗或無汗）' }
+        ]
+      },
+      {
+        id: 'yinqiao',
+        title: '銀翹散 vs 桑菊飲',
+        items: [
+          { name: '銀翹散', herbs: '銀花、連翹、薄荷、牛蒡、荊芥、豆豉、竹葉、桔梗、甘草', king: '金銀花、連翹', diff: '辛涼平劑（解表清熱解毒力強）', key: '溫病初起：發熱重、口渴咽痛明顯' },
+          { name: '桑菊飲', herbs: '桑葉、菊花、杏仁、桔梗、連翹、薄荷、蘆根、甘草', king: '桑葉、菊花', diff: '辛涼輕劑（宣肺止咳力強）', key: '風溫初起：但咳為主、身熱不甚、口微渴' }
+        ]
+      },
+      {
+        id: 'spleen',
+        title: '補中益氣 vs 歸脾湯',
+        items: [
+          { name: '補中益氣湯', herbs: '黃耆、參、朮、草、當歸、陳皮、升麻、柴胡', king: '黃耆', diff: '重在「升陽舉陷、甘溫除熱」', key: '中氣下陷（脫肛、子宮脫垂、久瀉）、氣虛發熱' },
+          { name: '歸脾湯', herbs: '四君子＋黃耆、當歸、龍眼、酸棗仁、遠志、木香', king: '黃耆、人參', diff: '重在「補益心脾、養血安神、統血」', key: '心悸健忘失眠、脾不統血（崩漏便血）' }
+        ]
+      }
+    ];
+
+    /**
+     * 5. 應用程式狀態與 LocalStorage 管理
+     */
+    const STORAGE_KEY = 'pharmformula_v2_state';
+    const state = {
+      activeTab: 'explorer',
+      selectedFormulaId: 1,
+      searchQuery: '',
+      categoryFilter: '全部',
+      onlyStarred: false,
+      recallMaskMode: false,
+      selectedEightMethodIdx: 0,
+      selectedPkId: 'chengqi',
+      // Persisted user progress
+      masteredIds: [],
+      starredIds: [],
+      // Review state
+      reviewSubMode: 'flashcard', // 'flashcard' | 'quiz'
+      reviewCategory: '全部',
+      reviewStatus: 'all',
+      flashcardDeck: [],
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      // Quiz state
+      quizScore: 0,
+      quizTotal: 0,
+      quizStreak: 0,
+      currentQuiz: null,
+      quizAnswered: false
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.masteredIds)) state.masteredIds = parsed.masteredIds;
+          if (Array.isArray(parsed.starredIds)) state.starredIds = parsed.starredIds;
+        }
+      } catch (e) {
+        console.warn('無法讀取 LocalStorage 進度：', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredIds: state.masteredIds,
+          starredIds: state.starredIds
+        }));
+      } catch (e) {
+        console.warn('無法儲存 LocalStorage 進度：', e);
+      }
+      updateMasteredCounters();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    function updateMasteredCounters() {
+      const count = state.masteredIds.length;
+      const total = RAW_FORMULAS.length;
+      const desktopEl = document.getElementById('masteredCountDesktop');
+      const mobileEl = document.getElementById('masteredCountMobile');
+      if (desktopEl) desktopEl.textContent = `${count} / ${total}`;
+      if (mobileEl) mobileEl.textContent = `${count}`;
+    }
+
+    /**
+     * 6. 分頁切換
+     */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-btn px-3.5 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-all bg-paper text-herb shadow-sm'
+          : 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-paper/85 hover:bg-herbLight/60 hover:text-paper';
+      });
+
+      if (tabName === 'review') {
+        buildFlashcardDeck();
+        if (state.reviewSubMode === 'quiz' && !state.currentQuiz) {
+          generateNextQuiz();
+        }
+      }
+    }
+
+    /**
+     * 7. TAB 1: 零基礎導論渲染
+     */
+    function renderBasics() {
+      // 君臣佐使卡片
+      const roleContainer = document.getElementById('roleCardsContainer');
+      roleContainer.innerHTML = ROLES_INFO.map(r => `
+        <div class="bg-white rounded-2xl p-5 border border-paperDark shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold ${r.badge}">${r.role}</span>
+            <h4 class="font-bold text-ink text-sm leading-snug">${r.short}</h4>
+            <p class="text-xs text-inkMuted leading-relaxed">${r.detail}</p>
+          </div>
+          <div class="text-xs px-3 py-2 rounded-xl border ${r.bg} font-medium">
+            ${r.example}
+          </div>
+        </div>
+      `).join('');
+
+      // 八法按鈕與詳情
+      renderEightMethods();
+    }
+
+    function renderEightMethods() {
+      const grid = document.getElementById('eightMethodsGrid');
+      grid.innerHTML = EIGHT_METHODS.map((m, idx) => {
+        const active = idx === state.selectedEightMethodIdx;
+        return `
+          <button onclick="selectEightMethod(${idx})" class="p-3.5 rounded-xl border text-left transition ${
+            active
+              ? 'bg-herb text-paper border-herb shadow-sm'
+              : 'bg-white text-ink border-paperDark hover:border-herb/50'
+          }">
+            <div class="font-serif-tc text-lg font-bold">${m.name}</div>
+            <div class="text-xs ${active ? 'text-paper/80' : 'text-inkMuted'}">${m.sub}</div>
+          </button>
+        `;
+      }).join('');
+
+      const m = EIGHT_METHODS[state.selectedEightMethodIdx];
+      document.getElementById('eightMethodDetail').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+          <h4 class="font-serif-tc text-xl font-bold text-herb">${m.name}（${m.sub}）</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${m.reps.map(rep => {
+              const found = RAW_FORMULAS.find(f => f.name === rep);
+              return found
+                ? `<button onclick="jumpToFormula(${found.id})" class="px-2.5 py-1 rounded-lg bg-cinnabar/10 text-cinnabar hover:bg-cinnabar hover:text-paper text-xs font-semibold transition">代表方：${rep} →</button>`
+                : `<span class="px-2.5 py-1 rounded-lg bg-paperDark text-inkMuted text-xs">${rep}</span>`;
+            }).join('')}
+          </div>
+        </div>
+        <p class="text-sm text-ink leading-relaxed mb-2">${m.desc}</p>
+        <p class="text-xs text-inkMuted bg-paper rounded-xl p-3 border border-paperDark"><strong class="text-cinnabar">國考重點：</strong>${m.key}</p>
+      `;
+    }
+
+    window.selectEightMethod = function(idx) {
+      state.selectedEightMethodIdx = idx;
+      renderEightMethods();
+    };
+
+    /**
+     * 8. TAB 2: 視覺化拆解室 (84首)
+     */
+    function getCategories() {
+      const cats = Array.from(new Set(RAW_FORMULAS.map(f => f.cat)));
+      return ['全部', ...cats];
+    }
+
+    function initCategoryDropdowns() {
+      const cats = getCategories();
+      const optsHtml = cats.map(c => {
+        const count = c === '全部' ? RAW_FORMULAS.length : RAW_FORMULAS.filter(f => f.cat === c).length;
+        return `<option value="${c}">${c} (${count})</option>`;
+      }).join('');
+
+      document.getElementById('categoryFilter').innerHTML = optsHtml;
+      document.getElementById('reviewCategoryFilter').innerHTML = optsHtml;
+    }
+
+    function getFilteredFormulas() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return RAW_FORMULAS.filter(f => {
+        if (state.categoryFilter !== '全部' && f.cat !== state.categoryFilter) return false;
+        if (state.onlyStarred && !state.starredIds.includes(f.id)) return false;
+        if (!q) return true;
+        const herbText = f.herbs.map(h => h[0]).join(' ');
+        const symText = f.symptoms.join(' ');
+        return (
+          f.name.toLowerCase().includes(q) ||
+          f.cat.toLowerCase().includes(q) ||
+          f.mnemonic.toLowerCase().includes(q) ||
+          f.indication.toLowerCase().includes(q) ||
+          herbText.toLowerCase().includes(q) ||
+          symText.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderFormulaList() {
+      const list = getFilteredFormulas();
+      document.getElementById('filteredCount').textContent = list.length;
+      const container = document.getElementById('formulaListContainer');
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm text-inkMuted">找不到符合條件的方劑，請嘗試清除搜尋或篩選條件。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(f => {
+        const isSelected = f.id === state.selectedFormulaId;
+        const isMastered = state.masteredIds.includes(f.id);
+        const isStarred = state.starredIds.includes(f.id);
+        const starsStr = '★'.repeat(f.stars);
+        return `
+          <button onclick="selectFormula(${f.id})" class="w-full text-left px-4 py-3 transition flex items-center justify-between gap-2 ${
+            isSelected ? 'bg-herb/10 border-l-4 border-l-herb' : 'hover:bg-paper/80'
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-sm ${isSelected ? 'text-herb' : 'text-ink'} truncate">${f.name}</span>
+                ${isMastered ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-herb/15 text-herb font-semibold">已掌握</span>' : ''}
+                ${isStarred ? '<span class="text-amberHerb text-xs">★</span>' : ''}
+              </div>
+              <div class="text-xs text-inkMuted truncate mt-0.5">${f.cat}・${f.indication}</div>
+            </div>
+            <div class="text-[11px] text-amberHerb shrink-0 tracking-tighter">${starsStr}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getRoleStyle(role) {
+      if (role.includes('君')) return { bubble: 'bg-cinnabar text-paper w-24 h-24 sm:w-28 sm:h-28 text-base sm:text-lg shadow-md ring-4 ring-cinnabar/20', tag: 'bg-cinnabar text-paper' };
+      if (role.includes('臣')) return { bubble: 'bg-amberHerb text-white w-20 h-20 sm:w-24 sm:h-24 text-sm sm:text-base shadow-sm', tag: 'bg-amberHerb text-white' };
+      if (role.includes('佐')) return { bubble: 'bg-indigoHerb text-paper w-16 h-16 sm:w-20 sm:h-20 text-xs sm:text-sm', tag: 'bg-indigoHerb text-paper' };
+      return { bubble: 'bg-herb text-paper w-14 h-14 sm:w-16 sm:h-16 text-xs', tag: 'bg-herb text-paper' };
+    }
+
+    function renderFormulaDetail() {
+      const f = RAW_FORMULAS.find(item => item.id === state.selectedFormulaId) || RAW_FORMULAS[0];
+      const isMastered = state.masteredIds.includes(f.id);
+      const isStarred = state.starredIds.includes(f.id);
+      const blurCls = state.recallMaskMode ? 'recall-blur' : '';
+
+      const kings = f.herbs.filter(h => h[1].includes('君')).map(h => h[0]).join('、');
+
+      const panel = document.getElementById('formulaDetailPanel');
+      panel.innerHTML = `
+        <!-- Header Card -->
+        <div class="bg-white rounded-2xl border border-paperDark shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-herb/10 text-herb text-xs font-semibold">${f.cat}</span>
+                <span class="text-amberHerb text-xs font-semibold">國考熱度 ${'★'.repeat(f.stars)}</span>
+              </div>
+              <h2 class="font-serif-tc text-3xl font-bold text-ink mt-1.5">${f.name}</h2>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleRecallMask()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                state.recallMaskMode ? 'bg-indigoHerb text-paper border-indigoHerb' : 'bg-paper text-ink border-paperDark hover:bg-paperDark'
+              }">
+                ${state.recallMaskMode ? '👁️ 關閉背誦遮罩' : '🙈 開啟背誦遮罩'}
+              </button>
+              <button onclick="toggleStar(${f.id})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                isStarred ? 'bg-amberHerb/20 text-amber-900 border-amberHerb' : 'bg-white text-inkMuted border-paperDark hover:bg-paper'
+              }">
+                ${isStarred ? '★ 已收藏' : '☆ 收藏'}
+              </button>
+              <button onclick="toggleMastered(${f.id})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                isMastered ? 'bg-herb text-paper border-herb' : 'bg-white text-herb border-herb/40 hover:bg-herb/10'
+              }">
+                ${isMastered ? '✓ 已掌握' : '標記掌握'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Mnemonic & Indication Banner -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div class="bg-paper rounded-xl p-3.5 border border-paperDark">
+              <div class="text-xs text-inkMuted font-semibold mb-1">背誦口訣（滑鼠移上可偷看）</div>
+              <div class="font-bold text-herb text-base ${blurCls}">${f.mnemonic}</div>
+            </div>
+            <div class="bg-cinnabar/5 rounded-xl p-3.5 border border-cinnabar/20">
+              <div class="text-xs text-cinnabar font-semibold mb-1">主治與核心君藥</div>
+              <div class="font-bold text-ink text-sm">${f.indication}</div>
+              <div class="text-xs text-cinnabar font-bold mt-1 ${blurCls}">君藥：${kings}</div>
+            </div>
+          </div>
+
+          <!-- Key Symptoms (國考辨證題眼) -->
+          <div>
+            <div class="text-xs font-semibold text-inkMuted mb-2">🎯 國考辨證題眼（高頻關鍵字）</div>
+            <div class="flex flex-wrap gap-2">
+              ${f.symptoms.map(s => `<span class="px-3 py-1 rounded-full bg-cinnabar/10 text-cinnabar text-xs font-semibold border border-cinnabar/20">${s}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Bubble Chart for 君臣佐使 -->
+        <div class="bg-white rounded-2xl border border-paperDark shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-serif-tc text-lg font-bold text-herb">視覺化君臣佐使配伍圖譜</h3>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cinnabar inline-block"></span>君藥</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amberHerb inline-block"></span>臣藥</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigoHerb inline-block"></span>佐藥</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-herb inline-block"></span>使藥</span>
+            </div>
+          </div>
+
+          <!-- Bubble Canvas -->
+          <div class="bg-paper rounded-2xl p-6 border border-paperDark/80 flex flex-wrap items-center justify-center gap-4 sm:gap-5 ${blurCls}">
+            ${f.herbs.map(h => {
+              const st = getRoleStyle(h[1]);
+              return `
+                <div class="rounded-full flex flex-col items-center justify-center text-center p-2 transition transform hover:scale-105 ${st.bubble}">
+                  <span class="text-[10px] opacity-85 font-medium">${h[1]}</span>
+                  <span class="font-serif-tc font-bold leading-tight">${h[0]}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Detailed Ingredient Table -->
+          <div class="divide-y divide-paperDark/70 border border-paperDark rounded-xl overflow-hidden ${blurCls}">
+            ${f.herbs.map(h => {
+              const st = getRoleStyle(h[1]);
+              return `
+                <div class="flex items-center gap-3 px-4 py-2.5 bg-white text-sm">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${st.tag}">${h[1]}</span>
+                  <span class="font-bold text-ink w-20 shrink-0">${h[0]}</span>
+                  <span class="text-xs sm:text-sm text-inkMuted">${h[2]}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Exam Note & Preparation -->
+          <div class="bg-amberHerb/10 border border-amberHerb/30 rounded-xl p-4 text-sm text-ink leading-relaxed">
+            <span class="font-bold text-amber-900">💡 國考必記細節與煎服法：</span>${f.prep}
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectFormula = function(id) {
+      state.selectedFormulaId = id;
+      renderFormulaList();
+      renderFormulaDetail();
+    };
+
+    window.jumpToFormula = function(id) {
+      state.selectedFormulaId = id;
+      state.categoryFilter = '全部';
+      state.searchQuery = '';
+      state.onlyStarred = false;
+      document.getElementById('categoryFilter').value = '全部';
+      document.getElementById('formulaSearchInput').value = '';
+      switchTab('explorer');
+      renderFormulaList();
+      renderFormulaDetail();
+    };
+
+    window.toggleRecallMask = function() {
+      state.recallMaskMode = !state.recallMaskMode;
+      renderFormulaDetail();
+    };
+
+    window.toggleStar = function(id) {
+      const idx = state.starredIds.indexOf(id);
+      if (idx >= 0) {
+        state.starredIds.splice(idx, 1);
+        showToast('已移出重點收藏');
+      } else {
+        state.starredIds.push(id);
+        showToast('★ 已加入重點收藏');
+      }
+      saveProgress();
+      renderFormulaList();
+      renderFormulaDetail();
+    };
+
+    window.toggleMastered = function(id) {
+      const idx = state.masteredIds.indexOf(id);
+      if (idx >= 0) {
+        state.masteredIds.splice(idx, 1);
+        showToast('已取消掌握標記');
+      } else {
+        state.masteredIds.push(id);
+        showToast('✓ 太棒了！已標記為掌握');
+      }
+      saveProgress();
+      renderFormulaList();
+      renderFormulaDetail();
+    };
+
+    /**
+     * 9. TAB 3: 母方衍生與 PK 擂台
+     */
+    function renderRelations() {
+      // Family Trees
+      const treeContainer = document.getElementById('familyTreesContainer');
+      treeContainer.innerHTML = FAMILY_TREES.map(tree => {
+        const rootFound = RAW_FORMULAS.find(f => f.name === tree.root);
+        return `
+          <div class="bg-white rounded-2xl border border-paperDark shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-paperDark pb-3">
+              <div>
+                <span class="text-[11px] font-bold text-cinnabar uppercase tracking-wider">核心母方</span>
+                <h3 class="font-serif-tc text-xl font-bold text-herb">${tree.root}</h3>
+                <p class="text-xs text-inkMuted mt-0.5">${tree.rootDesc}</p>
+              </div>
+              ${rootFound ? `<button onclick="jumpToFormula(${rootFound.id})" class="px-3 py-1.5 rounded-lg bg-herb/10 text-herb hover:bg-herb hover:text-paper text-xs font-semibold transition">查看母方</button>` : ''}
+            </div>
+            <div class="space-y-2.5 pl-3 border-l-2 border-herb/30">
+              ${tree.branches.map(b => {
+                const targetFound = RAW_FORMULAS.find(f => f.name === b.target);
+                return `
+                  <div class="bg-paper rounded-xl p-3 border border-paperDark/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-bold text-cinnabar">${b.diff}</div>
+                      <div class="text-sm font-bold text-ink mt-0.5">＝ ${b.target}</div>
+                      <div class="text-xs text-inkMuted">${b.note}</div>
+                    </div>
+                    ${targetFound ? `<button onclick="jumpToFormula(${targetFound.id})" class="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-lg bg-white border border-paperDark hover:border-herb text-herb text-xs font-medium transition">拆解 →</button>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderPkArena();
+    }
+
+    function renderPkArena() {
+      const btnContainer = document.getElementById('pkSelectorButtons');
+      btnContainer.innerHTML = PK_SETS.map(pk => {
+        const active = pk.id === state.selectedPkId;
+        return `
+          <button onclick="selectPkSet('${pk.id}')" class="px-4 py-2 rounded-xl text-sm font-semibold transition border ${
+            active
+              ? 'bg-cinnabar text-paper border-cinnabar shadow-sm'
+              : 'bg-white text-ink border-paperDark hover:border-cinnabar/50'
+          }">
+            ${pk.title}
+          </button>
+        `;
+      }).join('');
+
+      const activePk = PK_SETS.find(p => p.id === state.selectedPkId) || PK_SETS[0];
+      const compContainer = document.getElementById('pkComparisonContainer');
+      compContainer.innerHTML = `
+        <h3 class="font-serif-tc text-lg font-bold text-ink mb-4">${activePk.title}・核心差異對照表</h3>
+        <div class="grid grid-cols-1 md:grid-cols-${activePk.items.length} gap-4">
+          ${activePk.items.map(item => {
+            const found = RAW_FORMULAS.find(f => f.name === item.name);
+            return `
+              <div class="bg-paper rounded-2xl p-4 border border-paperDark flex flex-col justify-between space-y-3">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-serif-tc text-xl font-bold text-herb">${item.name}</h4>
+                    <span class="px-2 py-0.5 rounded bg-cinnabar text-paper text-xs font-bold">君：${item.king}</span>
+                  </div>
+                  <div class="text-xs text-inkMuted bg-white p-2.5 rounded-xl border border-paperDark">
+                    <strong class="text-ink block mb-0.5">組成：</strong>${item.herbs}
+                  </div>
+                  <div class="text-xs text-ink">
+                    <strong class="text-indigoHerb">核心定位：</strong>${item.diff}
+                  </div>
+                  <div class="text-xs bg-cinnabar/10 text-cinnabar p-2.5 rounded-xl font-semibold">
+                    🎯 鑑別題眼：${item.key}
+                  </div>
+                </div>
+                ${found ? `<button onclick="jumpToFormula(${found.id})" class="w-full py-1.5 rounded-lg bg-white border border-paperDark hover:bg-herb hover:text-paper text-xs font-semibold text-herb transition">前往視覺化拆解 →</button>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.selectPkSet = function(id) {
+      state.selectedPkId = id;
+      renderPkArena();
+    };
+
+    /**
+     * 10. TAB 4: 國考衝刺複習（閃卡 & 單選測驗）
+     */
+    function setReviewSubMode(mode) {
+      state.reviewSubMode = mode;
+      const fcBtn = document.getElementById('subModeFlashcardBtn');
+      const qzBtn = document.getElementById('subModeQuizBtn');
+      const fcSec = document.getElementById('flashcardSection');
+      const qzSec = document.getElementById('quizSection');
+
+      if (mode === 'flashcard') {
+        fcBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-herb text-paper shadow-sm';
+        qzBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-paper text-inkMuted hover:bg-paperDark';
+        fcSec.classList.remove('hidden');
+        qzSec.classList.add('hidden');
+        buildFlashcardDeck();
+      } else {
+        qzBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-herb text-paper shadow-sm';
+        fcBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition bg-paper text-inkMuted hover:bg-paperDark';
+        qzSec.classList.remove('hidden');
+        fcSec.classList.add('hidden');
+        generateNextQuiz();
+      }
+    }
+
+    function getReviewPool() {
+      return RAW_FORMULAS.filter(f => {
+        if (state.reviewCategory !== '全部' && f.cat !== state.reviewCategory) return false;
+        if (state.reviewStatus === 'unmastered' && state.masteredIds.includes(f.id)) return false;
+        if (state.reviewStatus === 'starred' && !state.starredIds.includes(f.id)) return false;
+        return true;
+      });
+    }
+
+    function buildFlashcardDeck() {
+      const pool = getReviewPool();
+      state.flashcardDeck = pool.length > 0 ? [...pool] : [];
+      state.flashcardIndex = 0;
+      state.flashcardFlipped = false;
+      renderCurrentFlashcard();
+    }
+
+    function renderCurrentFlashcard() {
+      const inner = document.getElementById('flashcardInner');
+      inner.classList.toggle('rotate-y-180', state.flashcardFlipped);
+
+      if (state.flashcardDeck.length === 0) {
+        document.getElementById('flashcardCounter').textContent = '目前篩選條件無卡片 (0 / 0)';
+        document.getElementById('fcName').textContent = '已完成全部！';
+        document.getElementById('fcCategory').textContent = '無卡片';
+        document.getElementById('fcStars').textContent = '';
+        document.getElementById('fcHintBadge').textContent = '請切換上方篩選條件（如改回「全部狀態」）';
+        return;
+      }
+
+      const f = state.flashcardDeck[state.flashcardIndex];
+      const isMastered = state.masteredIds.includes(f.id);
+      const isStarred = state.starredIds.includes(f.id);
+      const kings = f.herbs.filter(h => h[1].includes('君')).map(h => h[0]).join('、');
+
+      document.getElementById('flashcardCounter').textContent = `卡片 ${state.flashcardIndex + 1} / ${state.flashcardDeck.length}`;
+      document.getElementById('fcCategory').textContent = f.cat;
+      document.getElementById('fcStars').textContent = '★'.repeat(f.stars);
+      document.getElementById('fcName').textContent = f.name;
+      document.getElementById('fcHintBadge').textContent = '點擊卡片或按 Space 鍵翻面看解答';
+      document.getElementById('fcStatusText').textContent = isMastered ? '狀態：✓ 已掌握' : '狀態：尚未掌握';
+      document.getElementById('fcStarToggle').textContent = isStarred ? '★ 已在重點收藏' : '☆ 加入重點收藏';
+
+      // Back face
+      document.getElementById('fcBackName').textContent = f.name;
+      document.getElementById('fcBackKing').textContent = `君藥：${kings}`;
+      document.getElementById('fcBackMnemonic').textContent = `口訣：${f.mnemonic}`;
+      document.getElementById('fcBackHerbs').textContent = f.herbs.map(h => `${h[0]}(${h[1]})`).join('、');
+      document.getElementById('fcBackIndication').textContent = f.indication;
+      document.getElementById('fcBackSymptoms').innerHTML = f.symptoms
+        .map(s => `<span class="px-2 py-0.5 rounded bg-cinnabar/10 text-cinnabar text-xs font-semibold">${s}</span>`)
+        .join('');
+      document.getElementById('fcBackPrep').textContent = f.prep;
+    }
+
+    function flipFlashcard() {
+      if (state.flashcardDeck.length === 0) return;
+      state.flashcardFlipped = !state.flashcardFlipped;
+      document.getElementById('flashcardInner').classList.toggle('rotate-y-180', state.flashcardFlipped);
+    }
+
+    function nextFlashcard() {
+      if (state.flashcardDeck.length === 0) return;
+      state.flashcardFlipped = false;
+      state.flashcardIndex = (state.flashcardIndex + 1) % state.flashcardDeck.length;
+      renderCurrentFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (state.flashcardDeck.length === 0) return;
+      state.flashcardFlipped = false;
+      state.flashcardIndex = (state.flashcardIndex - 1 + state.flashcardDeck.length) % state.flashcardDeck.length;
+      renderCurrentFlashcard();
+    }
+
+    function handleSrsRate(level) {
+      if (state.flashcardDeck.length === 0) return;
+      const f = state.flashcardDeck[state.flashcardIndex];
+
+      if (level === 'again') {
+        if (!state.starredIds.includes(f.id)) state.starredIds.push(f.id);
+        const mIdx = state.masteredIds.indexOf(f.id);
+        if (mIdx >= 0) state.masteredIds.splice(mIdx, 1);
+        showToast(`已將「${f.name}」加入重點收藏以便反覆複習`);
+      } else if (level === 'hard') {
+        showToast(`「${f.name}」已排入稍後複習`);
+      } else if (level === 'good') {
+        if (!state.masteredIds.includes(f.id)) state.masteredIds.push(f.id);
+        showToast(`✓ 太棒了！「${f.name}」已標記掌握`);
+      }
+      saveProgress();
+      nextFlashcard();
+    }
+
+    /**
+     * 單選測驗生成器（自動從84首動態產生辨證題、君藥題、口訣組成題）
+     */
+    function generateNextQuiz() {
+      const pool = getReviewPool();
+      const sourcePool = pool.length >= 4 ? pool : RAW_FORMULAS;
+      const target = sourcePool[Math.floor(Math.random() * sourcePool.length)];
+      const qType = Math.floor(Math.random() * 3); // 0: 辨證選方, 1: 君藥題, 2: 口訣/組成選方
+
+      // Pick 3 distractors
+      const distractors = RAW_FORMULAS
+        .filter(f => f.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      let badge = '';
+      let question = '';
+      let subHint = '';
+      let options = [];
+      let correctAnswer = '';
+
+      if (qType === 0) {
+        badge = '臨床辨證選方題';
+        question = `某患者呈現「${target.symptoms.join('、')}」，臨床辨證屬「${target.indication}」，最適宜選用下列何方？`;
+        subHint = `提示分類：${target.cat}`;
+        correctAnswer = target.name;
+        options = [target.name, ...distractors.map(d => d.name)];
+      } else if (qType === 1) {
+        badge = '方劑君藥必考題';
+        const kings = target.herbs.filter(h => h[1].includes('君')).map(h => h[0]).join('、');
+        question = `在《方劑學》配伍原則中，「${target.name}」（主治：${target.indication}）的【君藥】為下列何者？`;
+        subHint = `組成參考：${target.herbs.map(h => h[0]).join('、')}`;
+        correctAnswer = kings;
+        const fakeKings = distractors.map(d => d.herbs.filter(h => h[1].includes('君')).map(h => h[0]).join('、'));
+        // Ensure unique options
+        const uniqueSet = new Set([kings]);
+        for (const fk of fakeKings) {
+          if (!uniqueSet.has(fk)) uniqueSet.add(fk);
+        }
+        // Fallback if duplicate king names exist
+        for (const h of target.herbs) {
+          if (uniqueSet.size >= 4) break;
+          if (!h[1].includes('君') && !uniqueSet.has(h[0])) uniqueSet.add(h[0]);
+        }
+        options = Array.from(uniqueSet).slice(0, 4);
+      } else {
+        badge = '組成與口訣推導題';
+        question = `下列哪一首方劑的組成藥物為「${target.herbs.map(h => h[0]).join('、')}」？`;
+        subHint = `提示主治方向：${target.cat}`;
+        correctAnswer = target.name;
+        options = [target.name, ...distractors.map(d => d.name)];
+      }
+
+      options.sort(() => Math.random() - 0.5);
+      state.currentQuiz = { target, badge, question, subHint, options, correctAnswer };
+      state.quizAnswered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const q = state.currentQuiz;
+      if (!q) return;
+
+      document.getElementById('quizBadge').textContent = q.badge;
+      document.getElementById('quizQuestion').textContent = q.question;
+      document.getElementById('quizSubHint').textContent = q.subHint;
+      document.getElementById('quizScore').textContent = state.quizScore;
+      document.getElementById('quizTotal').textContent = state.quizTotal;
+      document.getElementById('quizStreak').textContent = state.quizStreak;
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.add('hidden');
+
+      const optContainer = document.getElementById('quizOptions');
+      const labels = ['(A)', '(B)', '(C)', '(D)'];
+      optContainer.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="submitQuizAnswer(${idx})" class="quiz-opt-btn text-left px-4 py-3.5 rounded-xl border border-paperDark bg-paper hover:bg-herb/10 hover:border-herb/50 font-medium text-sm sm:text-base transition flex items-center gap-3">
+          <span class="font-bold text-herb">${labels[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    window.submitQuizAnswer = function(selectedIdx) {
+      if (state.quizAnswered || !state.currentQuiz) return;
+      state.quizAnswered = true;
+      state.quizTotal += 1;
+
+      const q = state.currentQuiz;
+      const chosen = q.options[selectedIdx];
+      const isCorrect = chosen === q.correctAnswer;
+
+      if (isCorrect) {
+        state.quizScore += 1;
+        state.quizStreak += 1;
+      } else {
+        state.quizStreak = 0;
+        // Auto-bookmark wrong answer
+        if (!state.starredIds.includes(q.target.id)) {
+          state.starredIds.push(q.target.id);
+          saveProgress();
+        }
+      }
+
+      document.getElementById('quizScore').textContent = state.quizScore;
+      document.getElementById('quizTotal').textContent = state.quizTotal;
+      document.getElementById('quizStreak').textContent = state.quizStreak;
+
+      // Style buttons
+      const btns = document.querySelectorAll('.quiz-opt-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        const val = q.options[idx];
+        if (val === q.correctAnswer) {
+          btn.className = 'quiz-opt-btn text-left px-4 py-3.5 rounded-xl border-2 border-herb bg-herb/15 text-herb font-bold text-sm sm:text-base flex items-center gap-3';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'quiz-opt-btn text-left px-4 py-3.5 rounded-xl border-2 border-cinnabar bg-cinnabar/10 text-cinnabar font-bold text-sm sm:text-base flex items-center gap-3';
+        } else {
+          btn.className = 'quiz-opt-btn text-left px-4 py-3.5 rounded-xl border border-paperDark bg-paper/40 text-inkMuted opacity-60 text-sm sm:text-base flex items-center gap-3';
+        }
+      });
+
+      // Show feedback
+      const fb = document.getElementById('quizFeedback');
+      const fbTitle = document.getElementById('quizFeedbackTitle');
+      const fbBody = document.getElementById('quizFeedbackBody');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        fb.className = 'rounded-2xl p-4 text-sm space-y-2 bg-herb/10 border border-herb/30 text-herb';
+        fbTitle.textContent = '✓ 答對了！觀念非常清晰';
+      } else {
+        fb.className = 'rounded-2xl p-4 text-sm space-y-2 bg-cinnabar/10 border border-cinnabar/30 text-cinnabar';
+        fbTitle.textContent = `✗ 答錯囉！正確答案為「${q.correctAnswer}」（已自動將「${q.target.name}」加入重點收藏 ★）`;
+      }
+
+      const kings = q.target.herbs.filter(h => h[1].includes('君')).map(h => h[0]).join('、');
+      fbBody.innerHTML = `
+        <div class="text-ink">
+          <strong>【${q.target.name}】</strong>（${q.target.cat}）<br/>
+          ・<strong>君藥：</strong>${kings} ｜ <strong>口訣：</strong>${q.target.mnemonic}<br/>
+          ・<strong>主治：</strong>${q.target.indication}（${q.target.symptoms.join('、')}）<br/>
+          ・<strong>考點：</strong>${q.target.prep}
+        </div>
+      `;
+    };
+
+    /**
+     * 11. 初始化與事件綁定
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateMasteredCounters();
+      initCategoryDropdowns();
+      renderBasics();
+      renderFormulaList();
+      renderFormulaDetail();
+      renderRelations();
+      setReviewSubMode('flashcard');
+      switchTab('explorer');
+
+      // Nav tabs
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Explorer search & filter
+      document.getElementById('formulaSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderFormulaList();
+      });
+
+      document.getElementById('categoryFilter').addEventListener('change', (e) => {
+        state.categoryFilter = e.target.value;
+        renderFormulaList();
+      });
+
+      document.getElementById('filterStarredBtn').addEventListener('click', (e) => {
+        state.onlyStarred = !state.onlyStarred;
+        e.currentTarget.className = state.onlyStarred
+          ? 'px-2.5 py-1.5 text-xs rounded-lg border border-amberHerb bg-amberHerb/20 text-amber-900 font-bold transition whitespace-nowrap'
+          : 'px-2.5 py-1.5 text-xs rounded-lg border border-paperDark bg-white hover:bg-amberHerb/10 transition whitespace-nowrap';
+        renderFormulaList();
+      });
+
+      // Review controls
+      document.getElementById('subModeFlashcardBtn').addEventListener('click', () => setReviewSubMode('flashcard'));
+      document.getElementById('subModeQuizBtn').addEventListener('click', () => setReviewSubMode('quiz'));
+
+      document.getElementById('reviewCategoryFilter').addEventListener('change', (e) => {
+        state.reviewCategory = e.target.value;
+        if (state.reviewSubMode === 'flashcard') buildFlashcardDeck();
+        else generateNextQuiz();
+      });
+
+      document.getElementById('reviewStatusFilter').addEventListener('change', (e) => {
+        state.reviewStatus = e.target.value;
+        if (state.reviewSubMode === 'flashcard') buildFlashcardDeck();
+        else generateNextQuiz();
+      });
+
+      // Flashcard events
+      document.getElementById('flashcardContainer').addEventListener('click', (e) => {
+        if (e.target.id === 'fcStarToggle') return;
+        flipFlashcard();
+      });
+
+      document.getElementById('fcStarToggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.flashcardDeck.length === 0) return;
+        const f = state.flashcardDeck[state.flashcardIndex];
+        toggleStar(f.id);
+        renderCurrentFlashcard();
+      });
+
+      document.getElementById('srsAgainBtn').addEventListener('click', () => handleSrsRate('again'));
+      document.getElementById('srsHardBtn').addEventListener('click', () => handleSrsRate('hard'));
+      document.getElementById('srsGoodBtn').addEventListener('click', () => handleSrsRate('good'));
+      document.getElementById('fcPrevBtn').addEventListener('click', prevFlashcard);
+      document.getElementById('fcNextBtn').addEventListener('click', nextFlashcard);
+      document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+        state.flashcardDeck.sort(() => Math.random() - 0.5);
+        state.flashcardIndex = 0;
+        state.flashcardFlipped = false;
+        renderCurrentFlashcard();
+        showToast('🔀 閃卡已隨機洗牌');
+      });
+
+      document.getElementById('quizNextBtn').addEventListener('click', generateNextQuiz);
+
+      // Keyboard shortcuts for flashcard mode
+      document.addEventListener('keydown', (e) => {
+        if (state.activeTab !== 'review' || state.reviewSubMode !== 'flashcard') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === '1') {
+          handleSrsRate('again');
+        } else if (e.key === '2') {
+          handleSrsRate('hard');
+        } else if (e.key === '3') {
+          handleSrsRate('good');
+        } else if (e.key === 'ArrowRight') {
+          nextFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          prevFlashcard();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
